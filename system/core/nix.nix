@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   ...
 }:
 {
@@ -29,9 +28,6 @@
       ];
     };
   };
-
-  # we need git for flakes
-  environment.systemPackages = [ pkgs.git ];
 
   programs.nh = {
     enable = true;

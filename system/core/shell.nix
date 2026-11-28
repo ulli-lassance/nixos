@@ -8,6 +8,18 @@
     defaultUserShell = pkgs.fish;
   };
 
+  environment.variables.EDITOR = "micro";
+
+  environment.systemPackages = with pkgs.fishPlugins; [
+    fzf-fish
+    autopair
+  ];
+
+  programs.zoxide = {
+    enable = true;
+    flags = [ "--cmd cd" ];
+  };
+
   programs.fish = {
     enable = true;
 

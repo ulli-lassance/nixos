@@ -6,6 +6,7 @@
     ./zram.nix
     ./network.nix
     ./nix.nix
+    ./packages.nix
     ./shell.nix
     ./sops
     ./users.nix
