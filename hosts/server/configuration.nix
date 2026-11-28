@@ -11,6 +11,8 @@
     ./settings.nix
   ];
 
+  sops.defaultSopsFile = ./secrets.yaml;
+
   settings = {
     user = {
       username = "lassance";
