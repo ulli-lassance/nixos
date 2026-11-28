@@ -10,7 +10,8 @@
 
   sops.secrets.github_token = {
     sopsFile = ./sops/secrets.yaml;
-    owner = "root";
+    owner = config.settings.user.username;
+    mode = "0400";
   };
 
   environment.variables.EDITOR = "micro";
@@ -18,6 +19,7 @@
   environment.systemPackages = with pkgs.fishPlugins; [
     fzf-fish
     autopair
+    sponge
   ];
 
   programs.zoxide = {
@@ -33,7 +35,9 @@
     interactiveShellInit = ''
       set fish_greeting
 
-      set -gx GITHUB_TOKEN (cat ${config.sops.secrets.github_token.path})
+      if test -r ${config.sops.secrets.github_token.path}
+        set -gx GITHUB_TOKEN (cat ${config.sops.secrets.github_token.path})
+      end
     '';
   };
 }
