@@ -1,9 +1,16 @@
 # .sops.yaml
 keys:
   - &master_key age1g8etuz64hs84s3u0f3ca6fknt4effrje0uduylxqfsky4cyadv2qmthma3
+  - &server ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDFD8me6Y8lvnfora6phlNx4Dr+1qlFLR0QYT8nny0Ui root@server
 
 creation_rules:
-  - path_regex: secrets.yaml$
+  - path_regex: ^system/core/sops/secrets\.yaml$
     key_groups:
       - age:
           - *master_key
+          - *server
+  - path_regex: ^hosts/server/secrets\.yaml$
+    key_groups:
+      - age:
+          - *master_key
+          - *server

@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   inputs,
   ...
@@ -11,22 +12,22 @@ in
   imports = [ inputs.sops-nix.nixosModules.sops ];
 
   sops = {
-    defaultSopsFile = ./secrets.yaml;
+    defaultSopsFile = lib.mkDefault ./secrets.yaml;
     defaultSopsFormat = "yaml";
 
-    age.keyFile = keyPath;
+    age = {
+      keyFile = null;
+      generateKey = false;
+      sshKeyPaths = [ ];
+      sshKeyFile = "/etc/ssh/ssh_host_ed25519_key";
+    };
 
-    age.generateKey = false;
+    gnupg.sshKeyPaths = [ ];
+
+    # Optional bootstrap key; once authorized, the SSH host key works without it.
+    environment.SOPS_AGE_KEY_FILE = keyPath;
 
     secrets = { };
-  };
-
-  environment.variables = {
-    SOPS_AGE_KEY_FILE = keyPath;
-  };
-
-  sops.secrets.github_token = {
-    owner = "${config.settings.user.username}";
   };
 
   environment.systemPackages = with pkgs; [

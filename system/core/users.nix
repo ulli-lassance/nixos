@@ -2,9 +2,11 @@
 {
   sops.secrets = {
     "user_password" = {
+      sopsFile = ./sops/secrets.yaml;
       neededForUsers = true;
     };
     "root_password" = {
+      sopsFile = ./sops/secrets.yaml;
       neededForUsers = true;
     };
   };

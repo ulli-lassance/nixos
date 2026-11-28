@@ -8,6 +8,11 @@
     defaultUserShell = pkgs.fish;
   };
 
+  sops.secrets.github_token = {
+    sopsFile = ./sops/secrets.yaml;
+    owner = "root";
+  };
+
   environment.variables.EDITOR = "micro";
 
   environment.systemPackages = with pkgs.fishPlugins; [
