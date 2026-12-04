@@ -7,6 +7,9 @@
 with lib;
 let
   cfg = config.services.containerVolumeBackup;
+  containerUnits = mapAttrsToList (
+    _: container: "${container.serviceName}.service"
+  ) config.virtualisation.oci-containers.containers;
 in
 {
   options.services.containerVolumeBackup = {
@@ -36,14 +39,15 @@ in
 
       after = [ "local-fs.target" ];
 
-      before = [
-        "docker.service"
-        "podman.service"
-      ];
+      # Podman's API service does not start containers. Gate every actual
+      # container unit, including ones added to the configuration in the future.
+      before = containerUnits;
+      requiredBy = containerUnits;
 
-      requiredBy = [
-        "docker.service"
-        "podman.service"
+      # Explicitly require the backup disk even when its mount uses "nofail".
+      unitConfig.RequiresMountsFor = map toString [
+        cfg.source
+        cfg.destination
       ];
 
       wantedBy = [ "multi-user.target" ];
@@ -61,21 +65,23 @@ in
       };
 
       script = ''
-        echo "starting Pre-Boot container backup..."
+        set -euo pipefail
 
-        # ensure destination exists
-        mkdir -p "${cfg.destination}"
+        echo "starting boot-time container backup..."
 
-        DELETE_FLAG=""
-        if [ "${toString cfg.keepPruned}" = "1" ]; then
-          DELETE_FLAG="--delete"
+        if [ ! -d ${escapeShellArg (toString cfg.source)} ]; then
+          echo "error: container backup source does not exist" >&2
+          exit 1
         fi
+
+        mkdir -p ${escapeShellArg (toString cfg.destination)}
 
         # Run rsync
         # -a: archive (preserve all permissions/times)
         # -h: human readable
         # --stats: print transfer stats to log
-        rsync -ah --stats $DELETE_FLAG "${cfg.source}/" "${cfg.destination}/"
+        rsync -ah --stats ${optionalString cfg.keepPruned "--delete"} -- \
+          ${escapeShellArg "${cfg.source}/"} ${escapeShellArg "${cfg.destination}/"}
 
         echo "backup completed."
       '';
