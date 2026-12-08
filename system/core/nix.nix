@@ -17,16 +17,12 @@
         "${config.settings.user.username}"
       ];
 
-      extra-substituters = [
-        "https://hyprland.cachix.org"
-        "https://noctalia.cachix.org"
-      ];
+      extra-substituters = [ ];
 
-      extra-trusted-public-keys = [
-        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
-        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      ];
+      extra-trusted-public-keys = [ ];
     };
+
+    channel.enable = false;
   };
 
   programs.nh = {
