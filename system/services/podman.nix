@@ -23,9 +23,7 @@ in
       dockerSocket.enable = true;
     };
 
-    # Keep the socket's group id stable so containers that drop privileges
-    # (homepage) can request access with a numeric PGID.
-    users.groups.podman.gid = 1500;
+    users.groups.podman.gid = 990;
 
     virtualisation.oci-containers.backend = "podman";
   };
