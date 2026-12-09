@@ -21,7 +21,6 @@
         "io.containers.autoupdate" = "registry";
       };
       image = "docker.io/qmcgaw/gluetun:latest";
-      podman.user = config.settings.user.username;
 
       ports = [
         "127.0.0.1:5030:5030"
@@ -61,9 +60,10 @@
         "io.containers.autoupdate" = "registry";
       };
       image = "docker.io/slskd/slskd:latest";
-      podman.user = config.settings.user.username;
 
       environment = {
+        PUID = toString config.users.users.${config.settings.user.username}.uid;
+        PGID = toString config.ids.gids.users;
         SLSKD_REMOTE_CONFIGURATION = "true";
         SLSKD_DOWNLOADS_DIR = "/data/soulseek/complete";
         SLSKD_INCOMPLETE_DIR = "/data/soulseek/incomplete";
@@ -83,7 +83,6 @@
 
       extraOptions = [
         "--network=container:slskd-gluetun"
-        "--userns=keep-id"
       ];
     };
   };

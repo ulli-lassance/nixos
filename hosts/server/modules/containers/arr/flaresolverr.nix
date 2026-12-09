@@ -7,13 +7,10 @@
       };
       image = "ghcr.io/flaresolverr/flaresolverr:latest";
 
-      podman.user = config.settings.user.username;
-
       ports = [ "127.0.0.1:8191:8191" ];
 
       extraOptions = [
         "--network=arr-net"
-        "--userns=keep-id"
       ];
     };
   };

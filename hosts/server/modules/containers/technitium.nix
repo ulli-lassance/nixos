@@ -9,8 +9,6 @@
     "d ${config.settings.server.volumeDirectory}/technitium/config 0755 ${config.settings.user.username} users -"
   ];
 
-  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 53;
-
   services.resolved.settings.Resolve.DNSStubListener = lib.mkForce "no";
 
   virtualisation.oci-containers.containers."technitium" = {
@@ -19,8 +17,6 @@
       "io.containers.autoupdate" = "registry";
     };
     image = "docker.io/technitium/dns-server:latest";
-
-    podman.user = config.settings.user.username;
 
     ports = [
       "53:53/tcp"

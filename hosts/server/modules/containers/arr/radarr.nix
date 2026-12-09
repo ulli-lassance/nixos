@@ -15,9 +15,9 @@
       };
       image = "lscr.io/linuxserver/radarr:latest";
 
-      podman.user = config.settings.user.username;
-
       environment = {
+        PUID = toString config.users.users.${config.settings.user.username}.uid;
+        PGID = toString config.ids.gids.users;
         TZ = config.time.timeZone;
       };
 
@@ -30,7 +30,6 @@
 
       extraOptions = [
         "--network=arr-net"
-        "--userns=keep-id"
       ];
     };
   };

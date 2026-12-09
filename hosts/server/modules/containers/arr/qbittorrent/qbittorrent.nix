@@ -12,9 +12,9 @@
       };
       image = "lscr.io/linuxserver/qbittorrent:latest";
 
-      podman.user = config.settings.user.username;
-
       environment = {
+        PUID = toString config.users.users.${config.settings.user.username}.uid;
+        PGID = toString config.ids.gids.users;
         WEBUI_PORT = "8081";
         TORRENTING_PORT = "50413";
         TZ = config.time.timeZone;
@@ -31,7 +31,6 @@
 
       extraOptions = [
         "--network=arr-net"
-        "--userns=keep-id"
       ];
     };
   };

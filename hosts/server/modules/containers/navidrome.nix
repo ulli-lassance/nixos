@@ -15,7 +15,9 @@
 
       image = "docker.io/deluan/navidrome:latest";
 
-      podman.user = config.settings.user.username;
+      user = "${
+        toString config.users.users.${config.settings.user.username}.uid
+      }:${toString config.ids.gids.users}";
 
       environment = {
         ND_SCANNER_SCHEDULE = "@every 1h";
@@ -29,10 +31,6 @@
         "${config.settings.server.containerCache}/navidrome:/data/cache"
       ];
       ports = [ "127.0.0.1:4533:4533" ];
-
-      extraOptions = [
-        "--userns=keep-id"
-      ];
     };
   };
 

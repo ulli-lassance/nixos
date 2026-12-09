@@ -15,8 +15,6 @@
       };
       image = "ghcr.io/suwayomi/suwayomi-server:preview";
 
-      podman.user = config.settings.user.username;
-
       environment = {
         "TZ" = "Etc/UTC";
         "DOWNLOAD_AS_CBZ" = "true";
@@ -36,7 +34,6 @@
 
       extraOptions = [
         "--network=arr-net"
-        "--userns=keep-id"
       ];
     };
   };

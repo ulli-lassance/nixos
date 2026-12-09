@@ -12,7 +12,9 @@
       };
       image = "ghcr.io/autobrr/autobrr:latest";
 
-      podman.user = config.settings.user.username;
+      user = "${
+        toString config.users.users.${config.settings.user.username}.uid
+      }:${toString config.ids.gids.users}";
 
       volumes = [
         "${config.settings.server.volumeDirectory}/autobrr/config:/config"
@@ -23,7 +25,6 @@
 
       extraOptions = [
         "--network=arr-net"
-        "--userns=keep-id"
       ];
     };
   };

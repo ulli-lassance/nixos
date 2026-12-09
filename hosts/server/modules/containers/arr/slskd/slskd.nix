@@ -12,9 +12,9 @@
       };
       image = "docker.io/slskd/slskd:latest";
 
-      podman.user = config.settings.user.username;
-
       environment = {
+        PUID = toString config.users.users.${config.settings.user.username}.uid;
+        PGID = toString config.ids.gids.users;
         SLSKD_REMOTE_CONFIGURATION = "true";
         SLSKD_DOWNLOADS_DIR = "/data/soulseek/complete";
         SLSKD_INCOMPLETE_DIR = "/data/soulseek/incomplete";
@@ -33,7 +33,6 @@
       ];
 
       extraOptions = [
-        "--userns=keep-id"
         "--network=arr-net"
       ];
     };

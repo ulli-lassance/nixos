@@ -14,12 +14,6 @@
 
       image = "ghcr.io/kozea/radicale:stable";
 
-      podman.user = config.settings.user.username;
-
-      extraOptions = [
-        "--userns=keep-id"
-      ];
-
       volumes = [
         "${config.settings.server.volumeDirectory}/radicale/data:/var/lib/radicale"
         "${config.settings.server.volumeDirectory}/radicale/config:/etc/radicale"

@@ -13,7 +13,9 @@
 
       image = "docker.io/henrygd/beszel:latest";
 
-      podman.user = config.settings.user.username;
+      user = "${
+        toString config.users.users.${config.settings.user.username}.uid
+      }:${toString config.ids.gids.users}";
 
       ports = [
         "127.0.0.1:8090:8090"

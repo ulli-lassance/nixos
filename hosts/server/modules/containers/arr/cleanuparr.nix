@@ -12,9 +12,9 @@
       };
       image = "ghcr.io/cleanuparr/cleanuparr:latest";
 
-      podman.user = config.settings.user.username;
-
       environment = {
+        PUID = toString config.users.users.${config.settings.user.username}.uid;
+        PGID = toString config.ids.gids.users;
         PORT = "11011";
       };
 
@@ -25,7 +25,6 @@
 
       extraOptions = [
         "--network=arr-net"
-        "--userns=keep-id"
       ];
     };
   };

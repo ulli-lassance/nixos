@@ -3,6 +3,8 @@ let
   immichPort = 2283;
   dbUser = "immich";
   dbName = "immich";
+  userId = toString config.users.users.${config.settings.user.username}.uid;
+  groupId = toString config.ids.gids.users;
 in
 {
   sops.secrets."immich/db_password" = { };
@@ -23,8 +25,10 @@ in
 
   systemd.tmpfiles.rules = [
     "d ${config.settings.server.volumeDirectory}/immich 0755 ${config.settings.user.username} users -"
-    "d ${config.settings.server.volumeDirectory}/immich/postgres 0755 ${config.settings.user.username} users -"
-    "d ${config.settings.server.volumeDirectory}/immich/valkey 0755 ${config.settings.user.username} users -"
+    # The database entrypoints manage these directories. Do not reset their
+    # permissions or ownership on subsequent boots or system switches.
+    "d ${config.settings.server.volumeDirectory}/immich/postgres - - - -"
+    "d ${config.settings.server.volumeDirectory}/immich/valkey - - - -"
 
     "d ${config.settings.server.containerCache}/immich 0755 ${config.settings.user.username} users -"
     "d ${config.settings.server.containerCache}/immich/machine-learning 0755 ${config.settings.user.username} users -"
@@ -33,22 +37,11 @@ in
   ];
 
   systemd.services."podman-network-immich-net" = {
-    path = [
-      pkgs.podman
-      "/run/wrappers"
-    ];
-
-    after = [ "user@1000.service" ];
-    requires = [ "user@1000.service" ];
+    path = [ pkgs.podman ];
 
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      User = config.settings.user.username;
-    };
-    environment = {
-      HOME = config.settings.user.home;
-      XDG_RUNTIME_DIR = "/run/user/1000";
     };
     script = ''
       podman network exists immich-net || podman network create immich-net
@@ -60,7 +53,6 @@ in
     immich-postgres = {
       autoStart = true;
       image = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23";
-      podman.user = config.settings.user.username;
 
       environmentFiles = [ config.sops.templates."immich-db.env".path ];
 
@@ -71,12 +63,11 @@ in
       };
 
       volumes = [
-        "${config.settings.server.volumeDirectory}/immich/postgres:/var/lib/postgresql/data:U"
+        "${config.settings.server.volumeDirectory}/immich/postgres:/var/lib/postgresql/data"
       ];
 
       extraOptions = [
         "--network=immich-net"
-        "--userns=keep-id"
         "--shm-size=128mb"
       ];
     };
@@ -84,15 +75,13 @@ in
     immich-valkey = {
       autoStart = true;
       image = "docker.io/valkey/valkey:9@sha256:4963247afc4cd33c7d3b2d2816b9f7f8eeebab148d29056c2ca4d7cbc966f2d9";
-      podman.user = config.settings.user.username;
 
       volumes = [
-        "${config.settings.server.volumeDirectory}/immich/valkey:/data:U"
+        "${config.settings.server.volumeDirectory}/immich/valkey:/data"
       ];
 
       extraOptions = [
         "--network=immich-net"
-        "--userns=keep-id"
       ];
     };
 
@@ -103,10 +92,9 @@ in
       };
 
       image = "ghcr.io/immich-app/immich-machine-learning:release-openvino";
-      podman.user = config.settings.user.username;
 
       volumes = [
-        "${config.settings.server.containerCache}/immich/machine-learning:/cache:U"
+        "${config.settings.server.containerCache}/immich/machine-learning:/cache"
       ];
 
       extraOptions = [
@@ -128,7 +116,10 @@ in
       };
 
       image = "ghcr.io/immich-app/immich-server:release";
-      podman.user = config.settings.user.username;
+
+      # Keep uploads and generated files owned by the host user instead of
+      # root; the image has no PUID/PGID support.
+      user = "${userId}:${groupId}";
 
       environmentFiles = [ config.sops.templates."immich-server.env".path ];
 
@@ -152,7 +143,6 @@ in
         "--network=immich-net"
         "--device=/dev/dri:/dev/dri"
         "--group-add=${toString config.ids.gids.render}"
-        "--userns=keep-id"
       ];
     };
   };
@@ -176,11 +166,6 @@ in
     after = [ "podman-network-immich-net.service" ];
     requires = [ "podman-network-immich-net.service" ];
   };
-
-  users.users."${config.settings.user.username}".extraGroups = [
-    "render"
-    "video"
-  ];
 
   services.nginx.virtualHosts."immich.lan.${config.settings.server.domain}" = {
     serverAliases = [ "immich.${config.settings.server.domain}" ];

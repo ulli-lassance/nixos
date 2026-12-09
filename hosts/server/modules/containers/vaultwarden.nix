@@ -16,7 +16,9 @@
       };
       image = "docker.io/vaultwarden/server:latest";
 
-      podman.user = config.settings.user.username;
+      user = "${
+        toString config.users.users.${config.settings.user.username}.uid
+      }:${toString config.ids.gids.users}";
 
       environment = {
         ROCKET_PORT = "1984";

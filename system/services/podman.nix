@@ -15,15 +15,18 @@ in
     virtualisation.podman = {
       enable = true;
       dockerCompat = true;
+      autoPrune.enable = true;
+
+      # Expose the rootful socket for container integrations (homepage and
+      # beszel-agent) and let NixOS grant podman-group access to services
+      # that request it.
+      dockerSocket.enable = true;
     };
 
+    # Keep the socket's group id stable so containers that drop privileges
+    # (homepage) can request access with a numeric PGID.
+    users.groups.podman.gid = 1500;
+
     virtualisation.oci-containers.backend = "podman";
-
-    # Keep rootless Podman services available without an active login session.
-    users.users.${config.settings.user.username}.linger = true;
-    systemd.services.linger-users.serviceConfig.RemainAfterExit = true;
-
-    # for podman socket
-    systemd.user.sockets.podman.wantedBy = [ "sockets.target" ];
   };
 }

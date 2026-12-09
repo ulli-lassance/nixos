@@ -23,7 +23,6 @@
         "io.containers.autoupdate" = "registry";
       };
       image = "docker.io/qmcgaw/gluetun:latest";
-      podman.user = config.settings.user.username;
 
       ports = [
         "127.0.0.1:8080:8080" # webui
@@ -71,9 +70,10 @@
         "io.containers.autoupdate" = "registry";
       };
       image = "lscr.io/linuxserver/qbittorrent:latest";
-      podman.user = config.settings.user.username;
 
       environment = {
+        PUID = toString config.users.users.${config.settings.user.username}.uid;
+        PGID = toString config.ids.gids.users;
         WEBUI_PORT = "8080";
         TORRENTING_PORT = "6881";
         TZ = config.time.timeZone;
@@ -85,7 +85,6 @@
 
       extraOptions = [
         "--network=container:qbit-gluetun"
-        "--userns=keep-id"
       ];
     };
   };

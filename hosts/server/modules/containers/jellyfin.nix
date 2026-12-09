@@ -14,7 +14,9 @@
       };
       image = "docker.io/jellyfin/jellyfin";
 
-      podman.user = config.settings.user.username;
+      user = "${
+        toString config.users.users.${config.settings.user.username}.uid
+      }:${toString config.ids.gids.users}";
 
       volumes = [
         "${config.settings.server.containerData}/media:/data/media"
@@ -26,7 +28,6 @@
       extraOptions = [
         "--device=/dev/dri:/dev/dri"
         "--group-add=${toString config.ids.gids.render}"
-        "--userns=keep-id"
 
         "--network=arr-net"
       ];
@@ -37,12 +38,6 @@
     after = [ "podman-network-arr-net.service" ];
     requires = [ "podman-network-arr-net.service" ];
   };
-
-  # needed for rootless podman gpu passthru
-  users.users."${config.settings.user.username}".extraGroups = [
-    "render"
-    "video"
-  ];
 
   services.nginx.virtualHosts."jellyfin.lan.${config.settings.server.domain}" = {
     serverAliases = [ "jellyfin.${config.settings.server.domain}" ];

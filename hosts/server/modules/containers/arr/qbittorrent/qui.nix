@@ -12,7 +12,10 @@
       };
       image = "ghcr.io/autobrr/qui:latest";
 
-      podman.user = config.settings.user.username;
+      environment = {
+        PUID = toString config.users.users.${config.settings.user.username}.uid;
+        PGID = toString config.ids.gids.users;
+      };
 
       volumes = [
         "${config.settings.server.volumeDirectory}/qui/config:/config"

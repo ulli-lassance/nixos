@@ -1,8 +1,9 @@
 { config, ... }: {
   systemd.tmpfiles.rules = [
     "d ${config.settings.server.volumeDirectory}/freshrss 0755 ${config.settings.user.username} users -"
-    "d ${config.settings.server.volumeDirectory}/freshrss/data 0755 ${config.settings.user.username} users -"
-    "d ${config.settings.server.volumeDirectory}/freshrss/extensions 0755 ${config.settings.user.username} users -"
+    # Preserve the group and mode set by FreshRSS for its Apache workers.
+    "d ${config.settings.server.volumeDirectory}/freshrss/data - ${config.settings.user.username} - -"
+    "d ${config.settings.server.volumeDirectory}/freshrss/extensions - ${config.settings.user.username} - -"
   ];
 
   virtualisation.oci-containers.containers = {
@@ -12,8 +13,6 @@
         "io.containers.autoupdate" = "registry";
       };
       image = "docker.io/freshrss/freshrss:latest";
-
-      podman.user = config.settings.user.username;
 
       environment = {
         TZ = config.time.timeZone;

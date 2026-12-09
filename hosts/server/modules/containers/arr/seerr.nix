@@ -12,8 +12,6 @@
       };
       image = "ghcr.io/seerr-team/seerr:latest";
 
-      podman.user = config.settings.user.username;
-
       environment = {
         LOG_LEVEL = "debug";
         TZ = config.time.timeZone;
@@ -26,7 +24,6 @@
 
       extraOptions = [
         "--network=arr-net"
-        "--userns=keep-id"
 
         "--init"
 

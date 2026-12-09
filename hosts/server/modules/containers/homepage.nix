@@ -1,7 +1,7 @@
 { config, ... }: {
   systemd.tmpfiles.rules = [
     "d ${config.settings.server.volumeDirectory}/homepage 0755 ${config.settings.user.username} users -"
-    "d ${config.settings.server.volumeDirectory}/homepage/config 0755 ${config.settings.user.username} users -"
+    "d ${config.settings.server.volumeDirectory}/homepage/config 0755 ${config.settings.user.username} - -"
   ];
 
   virtualisation.oci-containers.containers = {
@@ -13,9 +13,9 @@
 
       image = "ghcr.io/gethomepage/homepage:latest";
 
-      podman.user = config.settings.user.username;
-
       environment = {
+        PUID = toString config.users.users.${config.settings.user.username}.uid;
+        PGID = toString config.users.groups.podman.gid;
         TZ = config.time.timeZone;
         PORT = "8082";
 
@@ -24,7 +24,7 @@
 
       volumes = [
         "${config.settings.server.volumeDirectory}/homepage/config:/app/config"
-        "/run/user/1000/podman/podman.sock:/var/run/docker.sock:ro"
+        "/run/podman/podman.sock:/var/run/docker.sock:ro"
       ];
 
       # ports = [
@@ -36,6 +36,11 @@
       ];
 
     };
+  };
+
+  systemd.services."podman-homepage" = {
+    after = [ "podman.socket" ];
+    requires = [ "podman.socket" ];
   };
 
   services.nginx.virtualHosts."homepage.lan.${config.settings.server.domain}" = {
