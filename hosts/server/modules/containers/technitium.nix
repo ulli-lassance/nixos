@@ -11,6 +11,9 @@
 
   services.resolved.settings.Resolve.DNSStubListener = lib.mkForce "no";
 
+  # Keep container DNS enabled on the bridges without competing with Technitium's host port 53.
+  virtualisation.containers.containersConf.rootful.settings.network.dns_bind_port = 1053;
+
   virtualisation.oci-containers.containers."technitium" = {
     autoStart = true;
     labels = {
