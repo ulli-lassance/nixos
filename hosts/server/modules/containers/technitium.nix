@@ -3,6 +3,10 @@
   lib,
   ...
 }:
+let
+  wireguardAddress = lib.head config.networking.wg-quick.interfaces.wg0.address;
+  wireguardIP = lib.head (lib.splitString "/" wireguardAddress);
+in
 {
   systemd.tmpfiles.rules = [
     "d ${config.settings.server.volumeDirectory}/technitium 0755 ${config.settings.user.username} users -"
@@ -10,9 +14,6 @@
   ];
 
   services.resolved.settings.Resolve.DNSStubListener = lib.mkForce "no";
-
-  # Keep container DNS enabled on the bridges without competing with Technitium's host port 53.
-  virtualisation.containers.containersConf.rootful.settings.network.dns_bind_port = 1053;
 
   virtualisation.oci-containers.containers."technitium" = {
     autoStart = true;
@@ -22,8 +23,10 @@
     image = "docker.io/technitium/dns-server:latest";
 
     ports = [
-      "53:53/tcp"
-      "53:53/udp"
+      "${config.settings.server.lanIP}:53:53/tcp"
+      "${config.settings.server.lanIP}:53:53/udp"
+      "${wireguardIP}:53:53/tcp"
+      "${wireguardIP}:53:53/udp"
       "127.0.0.1:5380:5380/tcp"
       "127.0.0.1:8053:80/tcp"
     ];
@@ -38,6 +41,11 @@
       DNS_SERVER_WEB_SERVICE_HTTP_PORT = "5380";
 
     };
+  };
+
+  systemd.services.podman-technitium = {
+    wants = [ "wg-quick-wg0.service" ];
+    after = [ "wg-quick-wg0.service" ];
   };
 
   networking.firewall.allowedTCPPorts = [ 53 ];
