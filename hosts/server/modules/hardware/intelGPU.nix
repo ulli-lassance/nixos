@@ -11,7 +11,7 @@
   boot.kernelParams = [ "i915.enable_guc=3" ];
 
   environment.systemPackages = with pkgs;[
-    nvtopPackages.intel
+    nvtop
     intel-gpu-tools
   ];
 }

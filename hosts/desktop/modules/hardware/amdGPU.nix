@@ -6,7 +6,7 @@
 
   services.xserver.videoDrivers = [ "amdgpu" ];
 
-  environment.systemPackages = [
-    pkgs.nvtopPackages.amd
+  environment.systemPackages = with pkgs; [
+    nvtop
   ];
 }
