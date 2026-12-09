@@ -1,27 +1,31 @@
 { pkgs, ... }: {
-  programs.niri = {
+  programs.mango = {
     enable = true;
-    useNautilus = false;
+    package = pkgs.mango;
   };
-
-  environment.systemPackages = with pkgs; [ xwayland-satellite ];
 
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;
+    wlr = {
+      enable = true;
+      settings = { };
+    };
+
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
-      xdg-desktop-portal-gnome
     ];
+    
     config = {
-      niri = {
+      mango = {
         default = [
-          "gnome"
           "gtk"
         ];
         "org.freedesktop.impl.portal.FileChooser" = "gtk";
-        "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+        "org.freedesktop.impl.portal.Secret" = "oo7-portal";
         "org.freedesktop.impl.portal.Inhibit" = "none";
+        "org.freedesktop.impl.portal.ScreenCast" = "wlr";
+        org.freedesktop.impl.portal.Screenshot = "wlr";
       };
     };
   };

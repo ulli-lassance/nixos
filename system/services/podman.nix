@@ -15,11 +15,12 @@ in
     virtualisation.podman = {
       enable = true;
       dockerCompat = true;
-      autoPrune.enable = true;
+      autoPrune = {
+        enable = true;
+        flags = [ "--all" ];
+        dates = "weekly";
+      };
 
-      # Expose the rootful socket for container integrations (homepage and
-      # beszel-agent) and let NixOS grant podman-group access to services
-      # that request it.
       dockerSocket.enable = true;
     };
 

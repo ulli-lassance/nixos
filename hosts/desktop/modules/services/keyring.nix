@@ -1,5 +1,5 @@
 { ... }: {
-  services.gnome.gnome-keyring.enable = true;
+  services.oo7.enable = true;
 
-  security.pam.services.greetd.enableGnomeKeyring = true;
+  security.pam.services.greetd.oo7.enable = true;
 }
