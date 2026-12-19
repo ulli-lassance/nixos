@@ -28,23 +28,18 @@ The host sets container paths, ingress, and app-specific values under
 
 ### Secrets
 
-The modules use encrypted SOPS files under `secrets/`: `core.yaml` for account
-password hashes and the GitHub token, `wireguard.yaml` for the gateway key, and
-`containers.yaml` for the container bundle. The file paths are relative to the
-flake root.
+`modules/system/core/sops.nix` provides flake-root paths for the encrypted
+files. Each consumer sets `sopsFile` explicitly:
 
-For a checkout that still has the two old encrypted files, run this one-time
-migration on a machine that can decrypt both of them:
+- `secrets/core.yaml`: account password hashes and the GitHub token.
+- `secrets/wireguard.yaml`: the WireGuard gateway private key.
+- `secrets/containers.yaml`: credentials for the container bundle.
 
-```sh
-nix shell nixpkgs#python3 nixpkgs#sops -c python3 scripts/split-module-secrets.py
-```
-
-Use the same SOPS key configuration you normally use to edit the original
-files. For example, set `SOPS_AGE_KEY_FILE=/var/lib/sops/keys.txt` if your
-authorized key is there and accessible to the account running the script.
-The script verifies the three encrypted files before publishing them and
-removing the old copies. It does not stage or commit anything.
+sops-nix decrypts the declared entries on the host using its SSH host key.
+Account hashes are loaded early, before users are created. Other secrets are
+available under `/run/secrets`, and rendered service environment files are
+under `/run/secrets/rendered`. `.sops.yaml` controls who can decrypt each
+encrypted file.
 
 To check the working tree, including any untracked module files:
 
