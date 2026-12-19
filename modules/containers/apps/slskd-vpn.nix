@@ -6,13 +6,24 @@
     ];
 
     sops.secrets.slskd_protonvpn_wg_key.sopsFile = secretFiles.containers;
+    sops.secrets."gluetun_apikey/slskd" = {
+      sopsFile = secretFiles.containers;
+      restartUnits = [ "podman-slskd-gluetun.service" ];
+    };
 
     sops.templates."slskd-gluetun-wg-key.env" = {
       owner = config.settings.user.username;
       content = ''
         WIREGUARD_PRIVATE_KEY=${config.sops.placeholder.slskd_protonvpn_wg_key}
+        HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE={"auth":"apikey","apikey":"${
+          config.sops.placeholder."gluetun_apikey/slskd"
+        }"}
       '';
     };
+
+    sops.templates."slskd-vpn.env".content = ''
+      SLSKD_VPN_GLUETUN_API_KEY=${config.sops.placeholder."gluetun_apikey/slskd"}
+    '';
 
     virtualisation.oci-containers.containers = {
       slskd-gluetun = {
@@ -37,8 +48,6 @@
           SERVER_COUNTRIES = "Uruguay,Brazil,Argentina,Paraguay";
           PORT_FORWARD_ONLY = "on";
           VPN_PORT_FORWARDING = "on";
-
-          HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE = ''{"auth":"apikey","apikey":"y5vX8koCOewPSWKU7C4B3sbLQNraqOFa"}'';
         };
 
         volumes = [
@@ -61,6 +70,8 @@
         };
         image = "docker.io/slskd/slskd:latest";
 
+        environmentFiles = [ config.sops.templates."slskd-vpn.env".path ];
+
         environment = {
           PUID = toString config.users.users.${config.settings.user.username}.uid;
           PGID = toString config.ids.gids.users;
@@ -72,7 +83,6 @@
           SLSKD_VPN = "true";
           SLSKD_VPN_PORT_FORWARDING = "true";
           SLSKD_VPN_GLUETUN_URL = "http://localhost:8000";
-          SLSKD_VPN_GLUETUN_API_KEY = "y5vX8koCOewPSWKU7C4B3sbLQNraqOFa";
         };
 
         volumes = [

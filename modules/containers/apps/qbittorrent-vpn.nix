@@ -2,11 +2,18 @@
   flake.modules.nixos.containers = { config, secretFiles, ... }: {
 
     sops.secrets.qbit_protonvpn_wg_key.sopsFile = secretFiles.containers;
+    sops.secrets."gluetun_apikey/qbit" = {
+      sopsFile = secretFiles.containers;
+      restartUnits = [ "podman-qbit-gluetun.service" ];
+    };
 
     sops.templates."qbit-gluetun-wg-key.env" = {
       owner = config.settings.user.username;
       content = ''
         WIREGUARD_PRIVATE_KEY=${config.sops.placeholder.qbit_protonvpn_wg_key}
+        HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE={"auth":"apikey","apikey":"${
+          config.sops.placeholder."gluetun_apikey/qbit"
+        }"}
       '';
     };
 
@@ -39,8 +46,6 @@
           SERVER_COUNTRIES = "Uruguay,Brazil,Argentina,Paraguay";
           PORT_FORWARD_ONLY = "on";
           VPN_PORT_FORWARDING = "on";
-
-          HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE = ''{"auth":"apikey","apikey":"J53y9cfFHmK8xszQ5PfhKgTak61rkia6"}'';
 
           VPN_PORT_FORWARDING_UP_COMMAND = ''
             /bin/sh -c 'until wget -qO- http://127.0.0.1:8080/api/v2/app/version >/dev/null 2>&1; do sleep 2; done; wget -qO- --retry-connrefused --header="Referer: http://127.0.0.1:8080" --post-data "json={\"listen_port\":{{PORT}},\"current_network_interface\":\"{{VPN_INTERFACE}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8080/api/v2/app/setPreferences'
