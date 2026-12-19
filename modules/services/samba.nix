@@ -12,18 +12,16 @@ in
     }:
     let
       inherit (config.settings.user) username;
-      managePassword = builtins.pathExists secretFiles.samba;
     in
     {
       imports = [ base-sops ];
 
-      # Leave existing Samba accounts in place until the encrypted password is added.
-      sops.secrets.samba_password = lib.mkIf managePassword {
+      sops.secrets.samba_password = {
         sopsFile = secretFiles.samba;
         restartUnits = [ "samba-password.service" ];
       };
 
-      systemd.services.samba-password = lib.mkIf managePassword {
+      systemd.services.samba-password = {
         description = "Set the Samba password from SOPS";
         wantedBy = [ "multi-user.target" ];
         requiredBy = [ "samba-smbd.service" ];

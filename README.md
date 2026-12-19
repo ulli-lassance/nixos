@@ -36,7 +36,7 @@ files. Each consumer sets `sopsFile` explicitly:
 - `secrets/core.yaml`: account password hashes and the GitHub token.
 - `secrets/wireguard.yaml`: the WireGuard gateway private key.
 - `secrets/containers.yaml`: credentials for the container bundle.
-- `secrets/samba.yaml`: optional `samba_password` entry for the Samba account.
+- `secrets/samba.yaml`: `samba_password` for hosts that import Samba.
   Use the actual password here, not the Unix password hash from `core.yaml`.
 
 sops-nix decrypts the declared entries on the host using its SSH host key.
