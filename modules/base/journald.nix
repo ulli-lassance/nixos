@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.system-journald = { ... }: {
+  flake.modules.nixos.base-journald = { ... }: {
     services.journald = {
       settings.Journal = {
         SystemMaxUse = "500M";

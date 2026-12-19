@@ -1,10 +1,8 @@
 {
-  flake.modules.nixos.system-zram = { ... }: {
+  flake.modules.nixos.base-zram = { ... }: {
     zramSwap = {
       enable = true;
       algorithm = "zstd";
     };
-
-    systemd.oomd.enable = true;
   };
 }

@@ -1,18 +1,19 @@
 {
-  flake.modules.nixos.system-sops =
+  flake.modules.nixos.base-sops =
     {
       pkgs,
       inputs,
       ...
     }:
     {
-      key = "system/sops";
+      key = "base/sops";
       imports = [ inputs.sops-nix.nixosModules.sops ];
 
       _module.args.secretFiles = {
         core = inputs.self.outPath + "/secrets/core.yaml";
         wireguard = inputs.self.outPath + "/secrets/wireguard.yaml";
         containers = inputs.self.outPath + "/secrets/containers.yaml";
+        samba = inputs.self.outPath + "/secrets/samba.yaml";
       };
 
       sops = {
@@ -26,9 +27,6 @@
         };
 
         gnupg.sshKeyPaths = [ ];
-
-        # Optional age key for interactive SOPS commands.
-        environment.SOPS_AGE_KEY_FILE = "/var/lib/sops/keys.txt";
       };
 
       environment.systemPackages = with pkgs; [

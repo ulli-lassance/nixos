@@ -4,6 +4,8 @@
 `default.nix` or starting with `_` are not discovered. Discovery registers
 features; it does not enable them on either host.
 
+- `modules/base/` holds the `base` profile and the shared `base-*` modules it imports.
+- `modules/services/` holds services that hosts select individually.
 - `modules/hosts/desktop/features.nix` selects the compositor, session, programs,
   and system services for the desktop.
 - `modules/hosts/server/features.nix` selects the `containers` bundle, other
@@ -28,12 +30,14 @@ The host sets container paths, ingress, and app-specific values under
 
 ### Secrets
 
-`modules/system/core/sops.nix` provides flake-root paths for the encrypted
+`modules/base/sops.nix` provides flake-root paths for the encrypted
 files. Each consumer sets `sopsFile` explicitly:
 
 - `secrets/core.yaml`: account password hashes and the GitHub token.
 - `secrets/wireguard.yaml`: the WireGuard gateway private key.
 - `secrets/containers.yaml`: credentials for the container bundle.
+- `secrets/samba.yaml`: optional `samba_password` entry for the Samba account.
+  Use the actual password here, not the Unix password hash from `core.yaml`.
 
 sops-nix decrypts the declared entries on the host using its SSH host key.
 Account hashes are loaded early, before users are created. Other secrets are

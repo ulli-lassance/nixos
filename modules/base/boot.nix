@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.system-boot = { ... }: {
+  flake.modules.nixos.base-boot = { ... }: {
     boot.loader = {
       efi = {
         canTouchEfiVariables = true;

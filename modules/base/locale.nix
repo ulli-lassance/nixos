@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.system-locale = { lib, ... }: {
+  flake.modules.nixos.base-locale = { lib, ... }: {
     time.timeZone = lib.mkDefault "America/Sao_Paulo";
 
     i18n.defaultLocale = "en_US.UTF-8";

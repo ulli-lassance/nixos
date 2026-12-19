@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.system-network = {
+  flake.modules.nixos.base-network = {
     networking = {
       networkmanager.enable = true;
 

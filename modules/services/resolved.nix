@@ -5,7 +5,7 @@
 
       settings.Resolve = {
         Cache = "yes";
-        LLMNR = "yes";
+        LLMNR = "no";
         MulticastDNS = "yes";
         DNSSEC = "no";
         DNSOverTLS = "no";

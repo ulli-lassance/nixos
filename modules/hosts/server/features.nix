@@ -18,7 +18,7 @@ in
         # i2pd
         beszel-agent
         ssh
-        avahi
+        resolved
       ];
 
       settings.containers = {

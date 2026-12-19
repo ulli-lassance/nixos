@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.flake.modules.nixos) system-sops;
+  inherit (config.flake.modules.nixos) base-sops;
 in
 {
   flake.modules.nixos.wireguard-gateway =
@@ -12,7 +12,7 @@ in
       ...
     }:
     {
-      imports = [ system-sops ];
+      imports = [ base-sops ];
 
       options.settings.wireguard.externalInterface = lib.mkOption {
         type = lib.types.str;

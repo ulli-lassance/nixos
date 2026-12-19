@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.flake.modules.nixos) system-sops;
+  inherit (config.flake.modules.nixos) base-sops;
 in
 {
   flake.modules.nixos.containers =
@@ -11,7 +11,7 @@ in
       ...
     }:
     {
-      imports = [ system-sops ];
+      imports = [ base-sops ];
 
       options.settings.containers.ingress.domain = lib.mkOption {
         type = lib.types.str;

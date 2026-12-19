@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.system-packages = { pkgs, ... }: {
+  flake.modules.nixos.base-packages = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       tree
       fd

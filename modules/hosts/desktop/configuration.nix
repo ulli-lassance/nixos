@@ -15,7 +15,7 @@ in
     { config, ... }:
     {
       imports = with nixos; [
-        common
+        base
         home-manager
         desktop-features
       ];

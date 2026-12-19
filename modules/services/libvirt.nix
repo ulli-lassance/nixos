@@ -3,7 +3,7 @@
   flake.modules.nixos.libvirt =
     { config, pkgs, ... }:
     {
-      key = "system/services/libvirt";
+      key = "services/libvirt";
 
       virtualisation.libvirtd = {
         enable = true;
