@@ -21,8 +21,6 @@
           "d ${config.settings.containers.volumeDirectory}/technitium/config 0755 ${config.settings.user.username} users -"
         ];
 
-        services.resolved.settings.Resolve.DNSStubListener = lib.mkForce "no";
-
         virtualisation.oci-containers.containers."technitium" = {
           autoStart = true;
           labels = {

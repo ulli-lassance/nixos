@@ -15,7 +15,7 @@ in
         graphics-intel
         samba
         server-vpn
-        # i2pd
+
         beszel-agent
         ssh
         resolved

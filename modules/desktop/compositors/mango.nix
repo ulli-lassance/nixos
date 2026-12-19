@@ -26,7 +26,7 @@
           "org.freedesktop.impl.portal.Secret" = "oo7-portal";
           "org.freedesktop.impl.portal.Inhibit" = "none";
           "org.freedesktop.impl.portal.ScreenCast" = "wlr";
-          org.freedesktop.impl.portal.Screenshot = "wlr";
+          "org.freedesktop.impl.portal.Screenshot" = "wlr";
         };
       };
     };
