@@ -4,12 +4,12 @@ keys:
   - &server ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDFD8me6Y8lvnfora6phlNx4Dr+1qlFLR0QYT8nny0Ui root@server
 
 creation_rules:
-  - path_regex: ^system/core/sops/secrets\.yaml$
+  - path_regex: ^secrets/core\.yaml$
     key_groups:
       - age:
           - *master_key
           - *server
-  - path_regex: ^hosts/server/secrets\.yaml$
+  - path_regex: ^secrets/(containers|wireguard)\.yaml$
     key_groups:
       - age:
           - *master_key
