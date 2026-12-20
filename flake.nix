@@ -9,8 +9,8 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
+    hjem = {
+      url = "github:feel-co/hjem";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -26,7 +26,15 @@
       importTree = import ./lib/import-tree.nix { inherit (inputs.nixpkgs) lib; };
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [ inputs.flake-parts.flakeModules.modules ] ++ importTree ./modules;
+      imports = [
+        inputs.flake-parts.flakeModules.modules
+        ./modules/desktop/compositors/mango
+        ./modules/desktop/noctalia
+        ./modules/programs/media/mpv
+        ./modules/programs/media/swayimg
+        ./modules/programs/terminal/alacritty
+      ]
+      ++ importTree ./modules;
       systems = [ "x86_64-linux" ];
 
       perSystem = { pkgs, ... }: {

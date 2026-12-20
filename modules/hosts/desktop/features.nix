@@ -3,16 +3,22 @@
   flake.modules.nixos.desktop-features = {
     imports = with config.flake.modules.nixos; [
       greetd
-      desktop-fonts
+      fonts
+      theme
       mango
+      noctalia
+      brave
+      alacritty
       desktop-hardware
       graphics-amd
       steam
       localsend
       seahorse
       thunar
+      mpv
+      swayimg
 
-      desktop-keyring
+      keyring
       polkit
 
       ssh

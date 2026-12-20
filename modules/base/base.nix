@@ -14,6 +14,10 @@
       base-sops
       base-users
       base-journald
+      base-hjem
+      git
+      micro
+      fastfetch
     ];
   };
 }

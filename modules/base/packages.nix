@@ -8,9 +8,7 @@
       fzf
       jq
       btop
-      micro
-      fastfetch
-      git
+      nvtop
     ];
   };
 }

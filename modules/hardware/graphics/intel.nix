@@ -10,7 +10,6 @@
     };
 
     environment.systemPackages = with pkgs; [
-      nvtop
       intel-gpu-tools
     ];
   };
