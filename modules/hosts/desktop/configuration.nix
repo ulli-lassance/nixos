@@ -12,7 +12,7 @@ in
     imports = with nixos; [
       base
       desktop-features
-      desktop-hardware
+      ./_hardware.nix
     ];
 
     settings.user.username = "ulli";

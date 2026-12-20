@@ -6,7 +6,7 @@
         path = ./avatar.jpg;
         name = "noctalia-avatar.jpg";
       };
-      defaultWallpaper = ./moon.jpg;
+      defaultWallpaper = ./wallpaper-default.jpg.jpg;
     in
     {
       programs.noctalia = {

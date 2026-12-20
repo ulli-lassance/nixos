@@ -12,7 +12,7 @@ in
     imports = with nixos; [
       base
       server-features
-      server-hardware
+      ./_hardware.nix
     ];
 
     settings.user.username = "lassance";

@@ -12,7 +12,9 @@ in
     imports = with nixos; [
       base
       vm-features
-      vm-hardware
+      ./_hardware.nix
+      ./_disko.nix
+      ./_preservation.nix
     ];
 
     settings.user.username = "ulli";
