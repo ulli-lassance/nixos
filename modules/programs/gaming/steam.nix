@@ -26,10 +26,22 @@
         zstd
       ];
 
+      # Give Steam, XLM, and games a fake home so they don't litter the real home
+      # with ~/.steam, ~/.steampath, etc.:
+      # https://github.com/ValveSoftware/steam-for-linux/issues/1890#issuecomment-2367103614
       package = pkgs.steam.override {
-        extraPkgs =
-          pkgs: with pkgs; [
-          ];
+        extraPreBwrapCmds = ''
+          mkdir -p "$HOME/.local/share/steam-home" || exit
+          # The bind hides directories in the real home, including the caller's cwd.
+          cd -- "$HOME" || exit
+        '';
+        extraBwrapArgs = [
+          ''--bind "$HOME/.local/share/steam-home" "$HOME"''
+          "--unsetenv XDG_CACHE_HOME"
+          "--unsetenv XDG_CONFIG_HOME"
+          "--unsetenv XDG_DATA_HOME"
+          "--unsetenv XDG_STATE_HOME"
+        ];
       };
     };
   };

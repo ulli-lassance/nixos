@@ -17,8 +17,8 @@ let
 
     data_home="''${XDG_DATA_HOME:-$HOME/.local/share}"
     install_dir="$data_home/xlm-rb"
-    export XL_USERDIR="$data_home/dev.goats.xivlauncher"
-    export XL_MAKE_SYMLINK=0
+    # export XL_USERDIR="$data_home/dev.goats.xivlauncher"
+    # export XL_MAKE_SYMLINK=0
     export PATH="$PATH:$install_dir"
 
     # XLM's Steam script receives extra launch arguments in its fourth argument.
