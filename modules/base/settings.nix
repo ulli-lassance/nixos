@@ -24,8 +24,8 @@
         };
         flakePath = mkOption {
           type = types.str;
-          default = config.settings.user.home;
-          description = "Default flake directory used by nh.";
+          default = "${config.settings.user.home}/nixos";
+          description = "Default flake directory.";
         };
       };
     };
