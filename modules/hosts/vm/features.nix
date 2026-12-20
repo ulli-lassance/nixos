@@ -12,15 +12,15 @@
       alacritty
       vscodium
 
-      steam
-      mangohud
-      heroic
-      discord
-      localsend
+      # steam
+      # mangohud
+      # heroic
+      # discord
+      # localsend
       luciole
       gpu-screen-recorder
       papers
-      sonora
+      # sonora
       mpv
       swayimg
 

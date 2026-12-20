@@ -15,9 +15,9 @@ in
       desktop-hardware
     ];
 
-    settings.user.username = "lassance";
+    settings.user.username = "ulli";
 
-    networking.hostName = "desktop";
+    networking.hostName = "nixos-btw";
     system.stateVersion = "26.11";
   };
 }
