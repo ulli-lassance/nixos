@@ -68,28 +68,7 @@ adds the blank root snapshot, resets `@root` at boot, and mounts selected
 system state from `/persistant` back into the new root. The Disko layout
 alone keeps a normal writable root across reboots.
 
-Boot the NixOS ISO in UEFI mode with a disposable VirtIO disk. The VM's Disko
-configuration targets `/dev/vda`; confirm the device before running the
-generated script, which erases that disk and mounts the new filesystems at
-`/mnt`.
-
-```sh
-disko=$(nix build --no-link --print-out-paths \
-  "path:$PWD#nixosConfigurations.vm.config.system.build.destroyFormatMount")
-sudo "$disko/bin/disko-destroy-format-mount"
-```
-
-After formatting, install the **private host key matching the VM recipient**
-already in `.sops.yaml`. Use the original key; a fresh key will not decrypt
-the existing secrets.
-
-```sh
-sudo install -D -m 0600 /path/to/vm/ssh_host_ed25519_key \
-  /mnt/persistant/etc/ssh/ssh_host_ed25519_key
-sudo install -D -m 0644 /path/to/vm/ssh_host_ed25519_key.pub \
-  /mnt/persistant/etc/ssh/ssh_host_ed25519_key.pub
-sudo nixos-install --no-root-passwd --flake "path:$PWD#vm"
-```
+See the [VM installation steps](modules/hosts/INSTALL.md).
 
 Disko creates the blank root snapshot during formatting. On boot, the initrd
 recreates `@root` from it. `/home`, `/nix`, `/var/log`, and `/persistant` survive
