@@ -12,14 +12,20 @@
           default = "/home/${config.settings.user.username}";
           description = "Home directory of the primary user.";
         };
-        name = mkOption {
+        gitName = mkOption {
           type = types.str;
-          default = config.settings.user.username;
+          default = "ulli-lassance";
           description = "Name used for Git commits.";
         };
-        email = mkOption {
+        gitEmail = mkOption {
           type = types.str;
-          description = "Email used for Git commits and ACME.";
+          default = "237070938+ulli-lassance@users.noreply.github.com";
+          description = "Email used for Git commits.";
+        };
+        flakePath = mkOption {
+          type = types.str;
+          default = config.settings.user.home;
+          description = "Default flake directory used by nh.";
         };
       };
     };

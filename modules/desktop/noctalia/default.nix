@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.noctalia =
-    { config, pkgs, ... }:
+    { config, lib, pkgs, ... }:
     let
       avatar = builtins.path {
         path = ./avatar.jpg;
@@ -12,6 +12,20 @@
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
+      };
+
+      systemd.user = lib.mkIf config.programs.noctalia.systemd.enable {
+        services.noctalia.serviceConfig.Type = "notify";
+
+        targets.tray = {
+          description = "System Tray";
+          requires = [ "noctalia.service" ];
+          after = [ "noctalia.service" ];
+          wantedBy = [ "graphical-session.target" ];
+          partOf = [ "graphical-session.target" ];
+          # Noctalia starts after the session target, so that target must not wait for the tray.
+          unitConfig.DefaultDependencies = false;
+        };
       };
 
       hj.xdg.config.files."noctalia/config.toml".source =

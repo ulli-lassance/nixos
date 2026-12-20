@@ -2,13 +2,16 @@
   flake.modules.nixos.git =
     { config, lib, ... }:
     let
-      inherit (config.settings.user) name email;
+      inherit (config.settings.user) gitName gitEmail;
     in
     {
       programs.git.enable = true;
 
       hj.xdg.config.files."git/config".text = lib.generators.toGitINI {
-        user = { inherit name email; };
+        user = {
+          name = gitName;
+          email = gitEmail;
+        };
         init.defaultBranch = "main";
         core.editor = "micro";
 

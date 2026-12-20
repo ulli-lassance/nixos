@@ -10,6 +10,16 @@ in
       secretFiles,
       ...
     }:
+    let
+      inherit (config.settings.containers.ingress) domain;
+      cert = config.security.acme.certs.${domain};
+      # Match the NixOS ACME account unit name and key lookup when email is null.
+      accountId = "noemail@example.com";
+      accountHash = lib.substring 0 20 (
+        builtins.hashString "sha256" "${cert.server} ${cert.accountKeyType} ${accountId}"
+      );
+      acmeEnv = config.sops.templates."acme-cloudflare.env".path;
+    in
     {
       imports = [ base-sops ];
 
@@ -24,25 +34,32 @@ in
           443
         ];
 
-        sops.secrets.cloudflare_dns.sopsFile = secretFiles.containers;
+        sops.secrets = {
+          cloudflare_dns.sopsFile = secretFiles.containers;
+          acme_email.sopsFile = secretFiles.containers;
+        };
 
         sops.templates."acme-cloudflare.env" = {
           owner = "acme";
           content = ''
             CLOUDFLARE_DNS_API_TOKEN=${config.sops.placeholder."cloudflare_dns"}
+            LEGO_EMAIL=${config.sops.placeholder.acme_email}
+            LEGO_ACCOUNT_ID=${accountId}
           '';
         };
 
+        # The cert's environmentFile is only loaded by the order/renew service.
+        systemd.services."acme-account-${accountHash}".serviceConfig.EnvironmentFile = acmeEnv;
+
         security.acme = {
           acceptTerms = true;
-          defaults.email = config.settings.user.email;
 
-          certs."${config.settings.containers.ingress.domain}" = {
-            domain = "*.lan.${config.settings.containers.ingress.domain}";
+          certs.${domain} = {
+            domain = "*.lan.${domain}";
+            email = null;
             dnsProvider = "cloudflare"; # check Lego docs for your provider code
 
-            # path to a file containing your API token
-            environmentFile = config.sops.templates."acme-cloudflare.env".path;
+            environmentFile = acmeEnv;
 
             group = "nginx";
           };

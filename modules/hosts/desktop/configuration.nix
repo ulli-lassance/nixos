@@ -14,10 +14,7 @@ in
       desktop-features
     ];
 
-    settings.user = {
-      username = "lassance";
-      email = "john.lassance@gmail.com";
-    };
+    settings.user.username = "lassance";
 
     networking.hostName = "desktop";
     system.stateVersion = "26.05";

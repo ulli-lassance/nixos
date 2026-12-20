@@ -15,6 +15,7 @@
       base-users
       base-journald
       base-hjem
+      base-security
       git
       micro
       fastfetch

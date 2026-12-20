@@ -26,7 +26,6 @@
       swayimg
 
       keyring
-      polkit
       ssh
       # virt-manager
       # bluetooth
