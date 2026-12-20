@@ -7,9 +7,10 @@
       ...
     }:
     {
-      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-      hardware.enableRedistributableFirmware = lib.mkDefault true;
-      hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+      hardware.graphics = {
+        enable = true;
+        enable32Bit = true; # needed for Steam/Wine
+      };
 
       boot = {
         kernelPackages = pkgs.linuxPackages_latest;
@@ -48,11 +49,15 @@
           options = [ "nofail" ];
         };
 
-        "/mnt/hd1" = {
-          device = "/dev/disk/by-uuid/aae85298-ced9-4e03-9910-7e550d30f36a";
+        "/mnt/ssd2" = {
+          device = "/dev/disk/by-uuid/1d691822-1552-46ac-9a3f-c8f1688dd8e8";
           fsType = "ext4";
           options = [ "nofail" ];
         };
       };
+
+      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+      hardware.enableRedistributableFirmware = lib.mkDefault true;
+      hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     };
 }

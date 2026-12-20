@@ -1,8 +1,0 @@
-{
-  flake.modules.nixos.graphics-amd = { pkgs, ... }: {
-    hardware.graphics = {
-      enable = true;
-      enable32Bit = true; # needed for Steam/Wine
-    };
-  };
-}

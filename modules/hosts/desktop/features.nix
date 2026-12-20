@@ -11,8 +11,6 @@
       brave
       alacritty
       vscodium
-      desktop-hardware
-      graphics-amd
       steam
       mangohud
       heroic

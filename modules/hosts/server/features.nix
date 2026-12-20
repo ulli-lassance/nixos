@@ -11,8 +11,6 @@ in
     {
       imports = with nixos; [
         containers
-        server-hardware
-        graphics-intel
         samba
         server-vpn
 

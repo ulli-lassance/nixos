@@ -12,11 +12,12 @@ in
     imports = with nixos; [
       base
       desktop-features
+      desktop-hardware
     ];
 
     settings.user.username = "lassance";
 
     networking.hostName = "desktop";
-    system.stateVersion = "26.05";
+    system.stateVersion = "26.11";
   };
 }

@@ -10,9 +10,17 @@
       inherit (config.settings.user) home;
     in
     {
-      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-      hardware.enableRedistributableFirmware = lib.mkDefault true;
-      hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+      hardware.graphics = {
+        enable = true;
+        extraPackages = with pkgs; [
+          intel-media-driver
+          intel-compute-runtime
+          vpl-gpu-rt
+        ];
+      };
+      environment.systemPackages = with pkgs; [
+        intel-gpu-tools
+      ];
 
       boot = {
         kernelPackages = pkgs.linuxPackages;
@@ -61,5 +69,9 @@
           ];
         };
       };
+
+      nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+      hardware.enableRedistributableFirmware = lib.mkDefault true;
+      hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     };
 }
