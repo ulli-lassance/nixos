@@ -1,19 +1,19 @@
 {
   flake.modules.nixos.mango =
     {
+      inputs,
       config,
       lib,
       pkgs,
       ...
     }:
     {
-      programs.mango.enable = true;
+      programs.mango = {
+        enable = true;
+        package = inputs.mango.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      };
 
       systemd.packages = [ config.programs.mango.package ];
-
-      environment.systemPackages = with pkgs; [
-        vscodium
-      ];
 
       hj.xdg.config.files = {
         "mango/animations.conf".source = ./animations.conf;

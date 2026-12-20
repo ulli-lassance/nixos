@@ -42,6 +42,10 @@ Qt6ct, unstow those packages before switching. Unstow `xdg-desktop-portal` too i
 provides your Mango portal preferences. To keep your local mpv playback history,
 save `memo-history.log` and copy it back under `~/.config/mpv/` after unstowing.
 
+Hjem generates Vesktop Quick CSS and the default MangoHud config from their
+modules. Unstow `vesktop` and `MangoHud` before switching so Hjem can create
+links outside Stow-managed directories.
+
 ### Secrets
 
 `modules/base/sops.nix` provides flake-root paths for the encrypted

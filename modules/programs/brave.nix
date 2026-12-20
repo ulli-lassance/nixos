@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.brave = { pkgs, ... }: {
+  flake.modules.nixos.brave = { lib, pkgs, ... }: {
     programs.brave = {
       enable = true;
       package = pkgs.brave;
@@ -44,5 +44,19 @@
         BraveTrackingQueryParametersFilteringEnabled = true;
       };
     };
+
+    hj.xdg.mime-apps.default-applications = lib.genAttrs [
+      "x-scheme-handler/http"
+      "x-scheme-handler/https"
+      "x-scheme-handler/chrome"
+      "x-scheme-handler/chromium"
+      "text/html"
+      "application/x-extension-htm"
+      "application/x-extension-html"
+      "application/x-extension-shtml"
+      "application/xhtml+xml"
+      "application/x-extension-xhtml"
+      "application/x-extension-xht"
+    ] (_: "brave-browser.desktop");
   };
 }

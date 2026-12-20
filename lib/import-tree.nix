@@ -3,7 +3,7 @@ dir:
 builtins.filter (
   path:
   let
-    name = baseNameOf path;
+    pathStr = toString path;
   in
-  lib.hasSuffix ".nix" name && name != "default.nix" && !lib.hasPrefix "_" name
+  lib.hasSuffix ".nix" pathStr && !lib.hasInfix "/_" pathStr
 ) (lib.filesystem.listFilesRecursive dir)

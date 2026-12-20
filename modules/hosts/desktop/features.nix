@@ -5,22 +5,28 @@
       greetd
       fonts
       theme
+      xdg
       mango
       noctalia
       brave
       alacritty
+      vscodium
       desktop-hardware
       graphics-amd
       steam
+      mangohud
+      heroic
+      discord
       localsend
-      seahorse
-      thunar
+      luciole
+      gpu-screen-recorder
+      papers
+      sonora
       mpv
       swayimg
 
       keyring
       polkit
-
       ssh
       # virt-manager
       # bluetooth

@@ -18,6 +18,13 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    mango = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    sonora.url = "github:sonorahq/sonora/stable";
   };
 
   outputs =
@@ -28,11 +35,6 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         inputs.flake-parts.flakeModules.modules
-        ./modules/desktop/compositors/mango
-        ./modules/desktop/noctalia
-        ./modules/programs/media/mpv
-        ./modules/programs/media/swayimg
-        ./modules/programs/terminal/alacritty
       ]
       ++ importTree ./modules;
       systems = [ "x86_64-linux" ];
