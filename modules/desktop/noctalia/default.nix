@@ -3,10 +3,10 @@
     { config, pkgs, ... }:
     let
       avatar = builtins.path {
-        path = ../assets/.remilia.jpg;
+        path = ./avatar.jpg;
         name = "noctalia-avatar.jpg";
       };
-      defaultWallpaper = ../assets/wallpapers/moon.jpg;
+      defaultWallpaper = ./moon.jpg;
     in
     {
       programs.noctalia = {
@@ -103,14 +103,14 @@
               wallpaper_scheme = "soft";
               templates = {
                 builtin_ids = [
-                  "alacritty"
                   # "gtk3"
                   # "gtk4"
                   # "qt"
+                  "alacritty"
                   "luciole"
                   "mango"
                 ];
-                community_ids = [ "papirus-icons" ];
+                community_ids = [ ];
               };
             };
 
