@@ -1,6 +1,11 @@
 {
   flake.modules.nixos.theme =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       gtkSettings = {
         "gtk-theme-name" = "adw-gtk3-dark";
@@ -28,7 +33,8 @@
 
       qt6ctSettings = {
         Appearance = {
-          custom_palette = false;
+          color_scheme_path = "${config.hj.xdg.config.directory}/qt6ct/style-colors.conf";
+          custom_palette = true;
           icon_theme = "Papirus-Dark";
           standard_dialogs = "xdgdesktopportal";
           style = "kvantum";

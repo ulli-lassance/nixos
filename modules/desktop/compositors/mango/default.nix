@@ -15,6 +15,12 @@
 
       systemd.packages = [ config.programs.mango.package ];
 
+      systemd.user.targets.mango-session = {
+        overrideStrategy = "asDropin";
+        wants = [ "xdg-desktop-autostart.target" ];
+        before = [ "xdg-desktop-autostart.target" ];
+      };
+
       hj.xdg.config.files = {
         "mango/animations.conf".source = ./animations.conf;
         "mango/appearance.conf".source = ./appearance.conf;

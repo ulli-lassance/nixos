@@ -7,7 +7,8 @@
 2. Format the disk and mount it at `/mnt`:
 
    ```bash
-   disko=$(nix build --no-link --print-out-paths \
+   disko=$(nix --extra-experimental-features 'nix-command flakes' \
+     build --no-link --print-out-paths \
      "path:$PWD#nixosConfigurations.vm.config.system.build.destroyFormatMount") &&
      sudo "$disko/bin/disko-destroy-format-mount"
    ```
@@ -22,8 +23,11 @@
      sudo install -D -m 0644 "$key.pub" "$dest.pub"
    ```
 
-4. Install NixOS, then reboot from the VM disk:
+4. Bind-mount the SSH directory so SOPS can read the host key during installer
+   activation. Normal boots set up this mount in the initrd. Then install and
+   reboot from the VM disk:
 
    ```bash
-   sudo nixos-install --no-root-passwd --flake "path:$PWD#vm"
+   sudo mount --mkdir --bind /mnt/persistant/etc/ssh /mnt/etc/ssh &&
+     sudo nixos-install --no-root-passwd --flake "path:$PWD#vm"
    ```

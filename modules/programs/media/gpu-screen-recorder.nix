@@ -1,24 +1,22 @@
 {
-  flake.modules.nixos.gpu-screen-recorder = { config, lib, ... }: {
-    programs.gpu-screen-recorder = {
-      enable = true;
-      ui.enable = true;
-    };
+  flake.modules.nixos.gpu-screen-recorder = {
+    programs.gpu-screen-recorder.ui.enable = true;
 
-    systemd.user.services.gpu-screen-recorder-ui = {
-      description = "GPU Screen Recorder UI";
+    environment.etc."xdg/autostart/gpu-screen-recorder-ui.desktop".text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=GPU Screen Recorder
+      Icon=gpu-screen-recorder
+      Exec=/run/current-system/sw/bin/gsr-ui launch-daemon
+      Terminal=false
+    '';
 
-      wantedBy = [ "graphical-session.target" ];
-      partOf = [ "graphical-session.target" ];
-      after = [
-        "graphical-session.target"
-        "tray.target"
-      ];
-
-      serviceConfig = {
-        ExecStart = "${lib.getExe config.programs.gpu-screen-recorder.ui.package} launch-daemon";
-        Restart = "on-failure";
-      };
+    systemd.user.units."app-gpu\\x2dscreen\\x2drecorder\\x2dui@autostart.service" = {
+      overrideStrategy = "asDropin";
+      text = ''
+        [Unit]
+        After=tray.target
+      '';
     };
   };
 }

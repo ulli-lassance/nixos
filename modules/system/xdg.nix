@@ -56,9 +56,15 @@
         # Export XDG_{CACHE,CONFIG,DATA,STATE}_HOME.
         xdg.directories.enable = true;
 
-        users.users.${user}.packages = [
-          pkgs.xdg-user-dirs
-          pkgs.xdg-utils
+        # Autostart desktop applications.
+        xdg.autostart = {
+          enable = true;
+          install = true;
+        };
+
+        environment.systemPackages = with pkgs; [
+          xdg-user-dirs
+          xdg-utils
         ];
 
         assertions = [
