@@ -88,6 +88,8 @@ in
           directory = "/var/lib/nixos";
           inInitrd = true;
         }
+        # Keep last-run timestamps for all system timers with Persistent=true.
+        "/var/lib/systemd/timers"
       ];
       files = [
         {

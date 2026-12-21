@@ -32,6 +32,8 @@
     };
 
     sonora.url = "github:sonorahq/sonora/stable";
+
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
   };
 
   outputs =

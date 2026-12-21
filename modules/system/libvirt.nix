@@ -1,29 +1,42 @@
 { config, ... }:
 {
   flake.modules.nixos.libvirt =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      options,
+      pkgs,
+      ...
+    }:
     {
       key = "services/libvirt";
 
-      virtualisation.libvirtd = {
-        enable = true;
-        onBoot = "ignore";
-        onShutdown = "shutdown";
-        qemu = {
-          package = pkgs.qemu_kvm;
-          swtpm.enable = true;
-          vhostUserPackages = with pkgs; [ virtiofsd ];
-          # Run QEMU as the primary user.
-          verbatimConfig = ''
-            user = "${config.settings.user.username}"
-            group = "libvirtd"
-            namespaces = []
-          '';
+      config = {
+        virtualisation.libvirtd = {
+          enable = true;
+          onBoot = "ignore";
+          onShutdown = "shutdown";
+          qemu = {
+            package = pkgs.qemu_kvm;
+            swtpm.enable = true;
+            vhostUserPackages = with pkgs; [ virtiofsd ];
+            # Run QEMU as the primary user.
+            verbatimConfig = ''
+              user = "${config.settings.user.username}"
+              group = "libvirtd"
+              namespaces = []
+            '';
+          };
         };
-      };
 
-      networking.firewall.trustedInterfaces = [ "virbr0" ];
-      users.users.${config.settings.user.username}.extraGroups = [ "libvirtd" ];
+        networking.firewall.trustedInterfaces = [ "virbr0" ];
+        users.users.${config.settings.user.username}.extraGroups = [ "libvirtd" ];
+      }
+      // lib.optionalAttrs (options ? preservation) {
+        preservation.preserveAt."/persistant".directories = lib.mkIf (
+          config.preservation.enable && config.virtualisation.libvirtd.enable
+        ) [ "/var/lib/libvirt" ];
+      };
     };
 
   flake.modules.nixos.virt-manager = {
