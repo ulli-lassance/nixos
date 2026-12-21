@@ -29,6 +29,7 @@
       # bluetooth
       tuned
       pipewire
+      microphone
       resolved
     ];
   };
