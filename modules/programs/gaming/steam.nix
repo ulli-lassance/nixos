@@ -43,6 +43,8 @@
         '';
         extraBwrapArgs = [
           ''--bind "$HOME/.local/share/steam-home" "$HOME"''
+          # Steam's web UI can fall back to the default cursor despite XCURSOR_THEME.
+          ''--ro-bind ${pkgs.bibata-cursors}/share/icons/Bibata-Modern-Ice "$HOME/.local/share/icons/default"''
           "--unsetenv XDG_CACHE_HOME"
           "--unsetenv XDG_CONFIG_HOME"
           "--unsetenv XDG_DATA_HOME"
