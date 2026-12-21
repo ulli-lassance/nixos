@@ -45,12 +45,12 @@
         # https://github.com/ValveSoftware/steam-for-linux/issues/1890#issuecomment-2367103614
         package = pkgs.steam.override {
           extraPreBwrapCmds = ''
-            mkdir -p "$HOME/.local/share/steam-home" || exit
+            mkdir -p "$HOME/.local/var/steam-home" || exit
             # The bind hides directories in the real home, including the caller's cwd.
             cd -- "$HOME" || exit
           '';
           extraBwrapArgs = [
-            ''--bind "$HOME/.local/share/steam-home" "$HOME"''
+            ''--bind "$HOME/.local/var/steam-home" "$HOME"''
             config.settings.proton.bwrapArg
             "--unsetenv XDG_CACHE_HOME"
             "--unsetenv XDG_CONFIG_HOME"
