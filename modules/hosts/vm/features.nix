@@ -12,9 +12,9 @@
       alacritty
       vscodium
 
-      # steam
-      # mangohud
-      # heroic
+      steam
+      mangohud
+      heroic
       # discord
       # localsend
       luciole
