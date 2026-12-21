@@ -13,7 +13,6 @@
       vscodium
 
       steam
-      mangohud
       heroic
       # discord
       # localsend

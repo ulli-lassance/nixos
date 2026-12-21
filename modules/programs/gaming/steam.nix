@@ -8,7 +8,10 @@
       ...
     }:
     {
-      imports = [ ./_proton.nix ];
+      imports = [
+        ./_mangohud.nix
+        ./_proton.nix
+      ];
 
       programs.steam = {
         enable = true;
@@ -32,7 +35,9 @@
           sdl3
           wayland
           zstd
+          umu-launcher-unwrapped
           config.settings.proton.mountPoint
+          config.settings.mangohud.package
         ];
 
         # Give Steam, XLM, and games a fake home so they don't litter the real home
