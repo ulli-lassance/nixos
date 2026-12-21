@@ -13,6 +13,8 @@ in
       base
       desktop-features
       ./_hardware.nix
+      ./_disko.nix
+      ./_preservation.nix
     ];
 
     settings.user.username = "ulli";

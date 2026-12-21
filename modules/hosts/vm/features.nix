@@ -14,12 +14,12 @@
 
       steam
       heroic
-      # discord
+      discord
       # localsend
       luciole
       gpu-screen-recorder
       papers
-      # sonora
+      sonora
       mpv
       swayimg
 
