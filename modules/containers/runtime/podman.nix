@@ -1,5 +1,11 @@
+{ config, ... }:
+let
+  inherit (config.flake.modules.nixos) podman;
+in
 {
   flake.modules.nixos.containers = { lib, ... }: {
+    imports = [ podman ];
+
     options.settings.containers = {
       volumeDirectory = lib.mkOption {
         type = lib.types.path;
@@ -26,22 +32,6 @@
       };
     };
 
-    config = {
-      virtualisation.podman = {
-        enable = true;
-        dockerCompat = true;
-        autoPrune = {
-          enable = true;
-          flags = [ "--all" ];
-          dates = "weekly";
-        };
-
-        dockerSocket.enable = true;
-      };
-
-      users.groups.podman.gid = 990;
-      virtualisation.oci-containers.backend = "podman";
-      systemd.timers.podman-auto-update.wantedBy = [ "timers.target" ];
-    };
+    config.virtualisation.oci-containers.backend = "podman";
   };
 }

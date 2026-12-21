@@ -22,6 +22,7 @@
       mpv
       swayimg
 
+	  podman
       keyring
       ssh
       # virt-manager
