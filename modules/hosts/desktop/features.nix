@@ -22,7 +22,7 @@
       mpv
       swayimg
 
-	  podman
+      podman
       keyring
       ssh
       # virt-manager
@@ -31,6 +31,7 @@
       pipewire
       microphone
       resolved
+      desktop-vpn
     ];
   };
 }
