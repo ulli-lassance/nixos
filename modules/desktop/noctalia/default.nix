@@ -1,6 +1,11 @@
 {
   flake.modules.nixos.noctalia =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       avatar = builtins.path {
         path = ./avatar.jpg;

@@ -1,6 +1,10 @@
 {
   flake.modules.nixos.vscodium = { lib, pkgs, ... }: {
-    environment.systemPackages = [ pkgs.vscodium ];
+    environment.systemPackages = with pkgs; [
+      vscodium
+      nil
+      nixfmt
+    ];
 
     hj.xdg.mime-apps.default-applications = lib.genAttrs [
       "text/plain"

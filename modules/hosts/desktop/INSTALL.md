@@ -24,11 +24,31 @@
      sudo install -D -m 0644 "$key.pub" "$dest.pub"
    ```
 
-4. Bind-mount the SSH directory so SOPS can read the host key during installer
+4. Check that the installed private key matches its public key. SOPS decrypts
+   with the private key and never reads the `.pub`, so a mismatched pair only
+   fails late, during installer activation. This prints `match` on success:
+
+   ```bash
+   diff \
+     <(sudo ssh-keygen -y -f "$dest" | cut -d' ' -f1,2) \
+     <(cut -d' ' -f1,2 "$dest.pub") &&
+     echo match
+   ```
+
+   Then compare the public key with the desktop's recipient in `sops.yaml`:
+
+   ```bash
+   cut -d' ' -f1,2 "$dest.pub"
+   ```
+
+   Do not continue if either check fails.
+
+5. Bind-mount the SSH directory so SOPS can read the host key during installer
    activation. Normal boots set up this mount in the initrd. Then install and
    reboot from the desktop disk:
 
    ```bash
    sudo mount --mkdir --bind /mnt/persistant/etc/ssh /mnt/etc/ssh &&
-     sudo nixos-install --no-root-passwd --flake "path:$PWD#desktop"
+     sudo nixos-install --no-root-passwd --no-channel-copy \
+       --flake "path:$PWD#desktop"
    ```

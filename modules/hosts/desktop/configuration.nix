@@ -19,7 +19,7 @@ in
 
     settings.user = {
       username = "ulli";
-      flakePath = "/home/ulli/Projects/nixos"
+      flakePath = "/home/ulli/Projects/nixos";
     };
 
     networking.hostName = "nixos-btw";
