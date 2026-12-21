@@ -14,6 +14,7 @@
 
       # XIVLauncher-RB is downloaded by XLM and uses Steam's FHS libraries.
       extraPackages = with pkgs; [
+        bibata-cursors
         gnutls
         icu
         libdecor
@@ -22,6 +23,7 @@
         libxkbcommon
         openssl
         sdl3
+        umu-launcher-unwrapped
         wayland
         zstd
       ];
@@ -30,6 +32,10 @@
       # with ~/.steam, ~/.steampath, etc.:
       # https://github.com/ValveSoftware/steam-for-linux/issues/1890#issuecomment-2367103614
       package = pkgs.steam.override {
+        extraProfile = ''
+          export XCURSOR_PATH="''${XCURSOR_PATH:+$XCURSOR_PATH:}/usr/share/icons"
+        '';
+
         extraPreBwrapCmds = ''
           mkdir -p "$HOME/.local/share/steam-home" || exit
           # The bind hides directories in the real home, including the caller's cwd.
