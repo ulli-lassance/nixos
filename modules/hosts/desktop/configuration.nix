@@ -17,7 +17,10 @@ in
       ./_preservation.nix
     ];
 
-    settings.user.username = "ulli";
+    settings.user = {
+      username = "ulli";
+      flakePath = "/home/ulli/Projects/nixos"
+    };
 
     networking.hostName = "nixos-btw";
     system.stateVersion = "26.11";
