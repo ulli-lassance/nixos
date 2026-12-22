@@ -6,9 +6,13 @@
       fonts
       theme
       xdg
+
+      # desktop
       mango
       umbriel
       noctalia
+
+      # programs
       brave
       alacritty
       vscodium
@@ -17,18 +21,22 @@
       discord
       localsend
       luciole
+
+      # media programs
       gpu-screen-recorder
       papers
       sonora
       mpv
       swayimg
 
+    
+      # services
       podman
       keyring
       ssh
       # virt-manager
       # bluetooth
-      tuned
+      # tuned
       pipewire
       microphone
       resolved

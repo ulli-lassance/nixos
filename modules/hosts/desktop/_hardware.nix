@@ -11,13 +11,22 @@
     enable32Bit = true; # needed for Steam/Wine
   };
 
+  powerManagement.cpuFreqGovernor = lib.mkDefault "performance";
+
   boot = {
     kernelPackages =
       inputs.chaotic.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_cachyos;
+
+    kernel.sysctl = {
+      "kernel.sched_autogroup_enabled" = 1;
+      "vm.max_map_count" = 2147483642;
+    };
+
     kernelModules = [
       "kvm-intel"
       "ntsync"
     ];
+
     initrd.availableKernelModules = [
       "xhci_pci"
       "ahci"

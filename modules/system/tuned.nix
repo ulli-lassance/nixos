@@ -11,6 +11,11 @@
         services.tuned = {
           enable = true;
           ppdSupport = true;
+
+          ppdSettings.main = {
+            default = "balanced";
+            battery_detection = true;
+          };
         };
       }
       // lib.optionalAttrs (options ? preservation) {
