@@ -7,6 +7,10 @@ drag_opacity = 1.0
 [appearance.title_bar]
 mode = "off"
 
+[appearance.tab_bar]
+corner_radius = 0
+# font = "JetBrainsMono Nerd Font Mono Bold 13"
+
 [appearance.blur]
 enabled = true
 client_requests = false

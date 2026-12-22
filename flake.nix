@@ -29,6 +29,14 @@
     mango = {
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+    };
+
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+      inputs.nixpkgs.follows = "noctalia/nixpkgs";
     };
 
     sonora.url = "github:sonorahq/sonora/stable";

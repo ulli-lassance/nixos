@@ -49,8 +49,10 @@ match.title = [
     "[Pp][Ii][Cc][Tt][Uu][Rr][Ee][- ][Ii][Nn][- ][Pp][Ii][Cc][Tt][Uu][Rr][Ee]",
     "^Discord Popout",
 ]
+default_floating = true
 default_pinned = true
 default_focused = false
+focus_on_activate = false
 default_floating_size_px = { width = 720, height = 405 }
 border_color_focused = "#31225eff"
 

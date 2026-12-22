@@ -14,7 +14,7 @@ sensitivity = 0.0
 enabled = false
 
 [input.focus]
-follows_mouse = "sloppy"
+follows_mouse = "off"
 
 
 [input.cursor]

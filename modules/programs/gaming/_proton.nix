@@ -6,7 +6,6 @@
   ...
 }:
 let
-  chaotic = inputs.chaotic.packages.${pkgs.stdenv.hostPlatform.system};
   proton = config.settings.proton;
   toolsDir = "share/steam/compatibilitytools.d";
   toolLinks = pkgs.runCommand "nyx-proton-tools" { } ''
@@ -41,8 +40,9 @@ in
 
   config.settings.proton = {
     tools = {
-      GE-Proton-Nyx = chaotic.proton-ge-bin_edge;
-      Proton-CachyOS-Nyx = chaotic.proton-cachyos-bin_edge;
+      GE-Proton-Nyx = inputs.chaotic.packages.${pkgs.stdenv.hostPlatform.system}.proton-ge-bin_edge;
+      Proton-CachyOS-Nyx =
+        inputs.chaotic.packages.${pkgs.stdenv.hostPlatform.system}.proton-cachyos-bin_edge;
     };
 
     mountPoint = pkgs.writeTextDir "${toolsDir}/.keep" "";

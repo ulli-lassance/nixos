@@ -8,6 +8,7 @@
 "Mod+S" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Alt+Tab" = { action = "window-switcher-hold current", repeat = false }
 "Mod+M" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Shift+L" = { action = "spawn noctalia msg session lock", allow_when_locked = true, repeat = false }
 "Mod+Shift+N" = { action = "spawn systemctl --user restart noctalia.service", repeat = false }
@@ -51,5 +52,7 @@
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true }
 
 "Mod+Shift+C" = "config-reload"
+"Mod+D" = { action = "scratchpad-toggle", repeat = false }
+"Mod+Shift+D" = { action = "window-toggle-scratchpad", repeat = false }
 "Mod+Escape" = { action = "session-quit", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }

@@ -9,6 +9,7 @@
       jq
       btop
       nvtop
+      eza
     ];
   };
 }

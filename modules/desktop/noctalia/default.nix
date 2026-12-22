@@ -4,6 +4,7 @@
       config,
       lib,
       pkgs,
+      inputs,
       ...
     }:
     let
@@ -16,7 +17,15 @@
     {
       programs.noctalia = {
         enable = true;
+        package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
         systemd.enable = true;
+      };
+
+      nix.settings = {
+        extra-substituters = [ "https://noctalia.cachix.org" ];
+        extra-trusted-public-keys = [
+          "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+        ];
       };
 
       systemd.user = lib.mkIf config.programs.noctalia.systemd.enable {
