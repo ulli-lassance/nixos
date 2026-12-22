@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base-nix =
+  flake.modules.nixos.base =
     {
       config,
       ...

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base-security = {
+  flake.modules.nixos.base = {
     security = {
       polkit = {
         enable = true;

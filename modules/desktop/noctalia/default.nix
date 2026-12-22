@@ -13,6 +13,13 @@
         name = "noctalia-avatar.jpg";
       };
       defaultWallpaper = ./wallpaper-default.jpg.jpg;
+      hasPackage =
+        name: lib.any (pkg: (pkg.pname or pkg.name or "") == name) config.environment.systemPackages;
+      builtinTemplateIds =
+        lib.optionals (hasPackage "alacritty") [ "alacritty" ]
+        ++ lib.optionals (hasPackage "luciole") [ "luciole" ]
+        ++ lib.optional config.programs.mango.enable "mango"
+        ++ lib.optional config.programs.umbriel.enable "umbriel";
     in
     {
       programs.noctalia = {
@@ -29,7 +36,12 @@
       };
 
       systemd.user = lib.mkIf config.programs.noctalia.systemd.enable {
-        services.noctalia.serviceConfig.Type = "notify";
+        services.noctalia = {
+          serviceConfig.Type = "notify";
+          restartTriggers = [
+            config.hj.xdg.config.files."noctalia/config.toml".source
+          ];
+        };
 
         targets.tray = {
           description = "System Tray";
@@ -130,15 +142,8 @@
               source = "wallpaper";
               wallpaper_scheme = "soft";
               templates = {
-                builtin_ids = [
-                  # "gtk3"
-                  # "gtk4"
-                  # "qt"
-                  "alacritty"
-                  "luciole"
-                  "mango"
-                  "umbriel"
-                ];
+                enable_builtin_templates = true;
+                builtin_ids = builtinTemplateIds;
                 community_ids = [ ];
               };
             };

@@ -9,7 +9,6 @@
 
       # desktop
       mango
-      umbriel
       noctalia
 
       # programs

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base-settings =
+  flake.modules.nixos.base =
     { config, lib, ... }:
     let
       inherit (lib) mkOption types;

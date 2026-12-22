@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base-shell =
+  flake.modules.nixos.base =
     {
       config,
       pkgs,

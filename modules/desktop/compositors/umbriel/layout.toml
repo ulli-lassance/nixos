@@ -11,7 +11,7 @@ new_becomes_master = true
 
 [layout.scrolling]
 default_extent_fraction = 0.5
-center_underfull_strip = false
+center_underfull_strip = true
 center_focused = "never"
 
 

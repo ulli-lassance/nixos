@@ -1,4 +1,7 @@
 {
+  # Kept separate from the base module: modules such as wireguard-client,
+  # wireguard-gateway, samba, and nginx import `base-sops` directly to get
+  # SOPS support and `secretFiles` without importing the entire base profile.
   flake.modules.nixos.base-sops =
     {
       pkgs,

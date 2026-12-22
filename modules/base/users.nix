@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base-users =
+  flake.modules.nixos.base =
     { config, secretFiles, ... }:
     {
       sops.secrets = {

@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base-network =
+  flake.modules.nixos.base =
     {
       config,
       lib,

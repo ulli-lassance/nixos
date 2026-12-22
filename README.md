@@ -4,7 +4,10 @@
 `default.nix` or starting with `_` are not discovered. Discovery registers
 features; it does not enable them on either host.
 
-- `modules/base/` holds the `base` profile and the shared `base-*` modules it imports.
+- `modules/base/` holds the shared `base` profile; each file contributes to the
+  single `flake.modules.nixos.base` module. `modules/base/sops.nix` defines
+  `base-sops`, which modules can import for SOPS support without the full base
+  profile.
 - `modules/system/` holds system services that hosts select individually.
 - `modules/programs/` holds GUI apps, with CLI and TUI configs under `terminal/`.
 - `modules/hosts/desktop/features.nix` selects the compositor, session, programs,
