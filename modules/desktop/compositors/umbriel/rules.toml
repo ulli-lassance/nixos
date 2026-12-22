@@ -1,0 +1,64 @@
+[[window_rule]]
+match.is_floating = true
+shadow = true
+
+[[window_rule]]
+match.app_id = [
+    "^xdg-desktop-portal-gtk$",
+    '^org\.gnome\.FileRoller$',
+    '^org\.gnome\.seahorse\.Application$',
+    "^qalculate-gtk$",
+    "^qt6ct$",
+    "^nwg-look$",
+    "^steamwebhelper$",
+    "^brave-[a-z]+-Default$",
+]
+default_floating = true
+
+[[window_rule]]
+match.app_id = ['^dev\.noctalia\.luciole-chooser$', "^floating-term$"]
+default_floating = true
+default_floating_size_px = { width = 1100, height = 700 }
+
+[[window_rule]]
+match.app_id = "^nemo$"
+match.title = " Properties$"
+default_floating = true
+
+[[window_rule]]
+match.title = "^Steam Settings$"
+default_floating = true
+
+[[window_rule]]
+match.title = "^Friends List$"
+default_floating = true
+default_floating_size_px = { width = 360, height = 720 }
+
+[[window_rule]]
+match.app_id = ["^steam_app_.*$", '^ffxiv_dx11\.exe$']
+default_floating = false
+default_fullscreen = true
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.app_id = "^brave"
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.title = [
+    "[Pp][Ii][Cc][Tt][Uu][Rr][Ee][- ][Ii][Nn][- ][Pp][Ii][Cc][Tt][Uu][Rr][Ee]",
+    "^Discord Popout",
+]
+default_pinned = true
+default_focused = false
+default_floating_size_px = { width = 720, height = 405 }
+border_color_focused = "#31225eff"
+
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.Noctalia$'
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$'
+blur = false

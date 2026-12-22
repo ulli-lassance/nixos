@@ -1,0 +1,25 @@
+[input.keyboard]
+layout = "us,br"
+options = "caps:escape"
+repeat_rate = 25
+repeat_delay = 300
+numlock_toggle = false
+
+[input.mouse]
+natural_scroll = false
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.touchpad]
+enabled = false
+
+[input.focus]
+follows_mouse = "sloppy"
+
+
+[input.cursor]
+size = 24
+follows_focus = false
+
+[input]
+middle_click_paste = false

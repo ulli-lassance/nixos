@@ -1,0 +1,55 @@
+[keybinds]
+"Mod+Return" = { action = "spawn alacritty", repeat = false }
+"Mod+Shift+Return" = { action = "spawn alacritty --class=floating-term", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+B" = { action = "spawn brave", repeat = false }
+"Mod+C" = { action = "spawn codium", repeat = false }
+
+"Mod+S" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+M" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+L" = { action = "spawn noctalia msg session lock", allow_when_locked = true, repeat = false }
+"Mod+Shift+N" = { action = "spawn systemctl --user restart noctalia.service", repeat = false }
+"Mod+P" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+K" = { action = "keyboard-layout-next", repeat = false }
+
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+W" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+W" = { action = "window-toggle-pinned", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+
+"Mod+A" = { action = "window-cycle-primary-extent", repeat = false }
+"Mod+Shift+A" = "window-set-primary-extent 1.0"
+"Mod+Z" = "window-focus-left"
+"Mod+X" = "window-focus-right"
+"Mod+Shift+Z" = "window-swap-left"
+"Mod+Shift+X" = "window-swap-right"
+"Mod+WheelUp" = { action = "window-focus-right", cooldown_ms = 100 }
+"Mod+WheelDown" = { action = "window-focus-left", cooldown_ms = 100 }
+"Mod+Shift+WheelUp" = { action = "workspace-previous", cooldown_ms = 100 }
+"Mod+Shift+WheelDown" = { action = "workspace-next", cooldown_ms = 100 }
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true }
+
+"Mod+Shift+C" = "config-reload"
+"Mod+Escape" = { action = "session-quit", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }

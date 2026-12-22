@@ -8,6 +8,8 @@
       ...
     }:
     {
+      imports = [ ./_monitors.nix ];
+
       programs.mango = {
         enable = true;
         package = inputs.mango.packages.${pkgs.stdenv.hostPlatform.system}.default;

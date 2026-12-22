@@ -128,6 +128,7 @@
                   "alacritty"
                   "luciole"
                   "mango"
+                  "umbriel"
                 ];
                 community_ids = [ ];
               };

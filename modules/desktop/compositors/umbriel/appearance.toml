@@ -1,0 +1,28 @@
+[appearance]
+border_width = 5
+outer_border_width = 0
+corner_radius = 0
+drag_opacity = 1.0
+
+[appearance.title_bar]
+mode = "off"
+
+[appearance.blur]
+enabled = true
+client_requests = false
+optimized = true
+passes = 2
+radius = 5
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.0
+
+[appearance.shadow]
+enabled = false
+softness = 12
+offset_x = 2
+offset_y = 2
+
+[colors]
+shadow = "#000000ff"

@@ -7,6 +7,7 @@
       theme
       xdg
       mango
+      umbriel
       noctalia
       brave
       alacritty
