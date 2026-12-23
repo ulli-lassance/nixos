@@ -10,6 +10,7 @@ in
     in
     {
       imports = with nixos; [
+        ffmpeg
         containers
         samba
         server-vpn

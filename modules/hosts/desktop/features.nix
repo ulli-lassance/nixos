@@ -15,25 +15,27 @@
       brave
       alacritty
       vscodium
-      steam
-      heroic
       discord
       localsend
       luciole
       qalculate
       # qbittorrent
-      # inkscape
-      pinta
       # libreoffice
 
+      # gaming
+      steam
+      heroic
+
       # media programs
+      ffmpeg
       gpu-screen-recorder
       papers
       sonora
       mpv
       swayimg
+      # inkscape
+      pinta
 
-    
       # services
       podman
       keyring

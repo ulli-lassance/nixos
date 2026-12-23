@@ -25,7 +25,7 @@
         MetricsReportingEnabled = false;
         UrlKeyedAnonymizedDataCollectionEnabled = false;
 
-        # Extra features
+        # Extra anti-features
         BraveAIChatEnabled = false;
         BraveLocalAIEnabled = false;
         BraveNewsDisabled = true;
@@ -36,7 +36,7 @@
         EmailAliasesEnabled = false;
         PsstEnabled = false;
 
-        # Keep Brave's privacy protections enabled
+        # Keep privacy stuff enabled
         BraveDeAmpEnabled = true;
         BraveDebouncingEnabled = true;
         BraveGlobalPrivacyControlEnabled = true;
