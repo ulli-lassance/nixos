@@ -26,14 +26,13 @@ Repository-specific guidance for the personal NixOS flake. Keep changes small an
 - Organize modules by feature, not by machine. Hosts select features in `modules/hosts/<host>/features.nix`.
 - Importing a feature module should enable it. Avoid `lib.mkEnableOption` and custom `enable` options unless conditional activation is genuinely required.
 - Avoid lower-level module name proliferation. Related, non-distinct files should contribute to one shared flake module name:
-  - Files under `modules/base/` normally define `flake.modules.nixos.base`; flake-parts merges multiple definitions. Only export a distinct module name when independent composition is genuinely necessary, as with `base-sops`.
+  - Files under `modules/base/` normally define `flake.modules.nixos.base`; flake-parts merges multiple definitions. Only export a distinct module name when independent composition is genuinely necessary.
   - Files under `modules/containers/` normally define `flake.modules.nixos.containers`.
   - Add or edit a file in a shared group instead of extending a central import list.
-- `modules/base/sops.nix` exports `base-sops` because modules needing SOPS support and `secretFiles` without the full base profile import it directly.
-- Base `core.nix` holds small miscellaneous base settings and imports `base-sops`.
+- Base `core.nix` holds small miscellaneous base settings.
 - Host feature lists are named `<host>-features`; host-specific modules are prefixed with the host name (for example `desktop-vpn`).
 - Prefer native NixOS options. For values that vary by host/feature, define `options.settings.<area>` and set them from host configuration/features (for example `settings.user`, `settings.monitors`, `settings.wireguard`, `settings.proton`, `settings.mangohud`, `settings.containers`).
-- Pitfall when defining a module that needs both flake-parts modules and NixOS `config`: an inner `{ config, ... }:` NixOS module shadows the outer flake-parts `config`. Capture flake modules in the outer scope (`let inherit (config.flake.modules) nixos; in ...`) or use an outer `{ config, ... }: { flake.modules.nixos.foo = { lib, ... }: { imports = [ config.flake.modules.nixos.base-sops ]; }; }`. Referencing `config.flake.modules...` from inside the inner NixOS module causes infinite recursion.
+- Pitfall when defining a module that needs both flake-parts modules and NixOS `config`: an inner `{ config, ... }:` NixOS module shadows the outer flake-parts `config`. Capture flake modules in the outer scope (`let inherit (config.flake.modules) nixos; in ...`) or use an outer `{ config, ... }: { flake.modules.nixos.foo = { lib, ... }: { imports = [ config.flake.modules.nixos.sops ]; }; }`. Referencing `config.flake.modules...` from inside the inner NixOS module causes infinite recursion.
 - `imports = with config.flake.modules.nixos; [ ... ]` is the normal way host feature modules select features. Prefer this over duplicating module contents or adding machine-specific conditionals.
 
 ## Layout and hosts
@@ -55,10 +54,11 @@ Repository-specific guidance for the personal NixOS flake. Keep changes small an
 
 ## SOPS and secrets
 
-- `modules/base/sops.nix` imports `sops-nix`, configures `/etc/ssh/ssh_host_ed25519_key` as the decryption key, and sets `_module.args.secretFiles` to the encrypted files under `secrets/`.
+- `modules/system/secrets.nix` exports `sops`, which imports `sops-nix`, configures `/etc/ssh/ssh_host_ed25519_key` as the decryption key, and sets `_module.args.secretFiles` to the encrypted files under `secrets/`.
+- Desktop and server import `sops-host-credentials` from the same file for their account passwords and Fish GitHub token. The shared `base` profile does not require SOPS.
 - Every secret declaration must set `sopsFile = secretFiles.<file>` explicitly. Do not add a default `sopsFile`.
 - Account password hashes need `neededForUsers = true` so they load before users are created.
-- Modules that need `secretFiles` or SOPS without the full base profile import `base-sops` (capture it from the outer flake-parts `config` to avoid the shadowing recursion above).
+- Features that need `secretFiles` import `sops` (capture it from the outer flake-parts `config` to avoid the shadowing recursion above).
 - `secrets/*.yaml` are encrypted; `.sops.yaml` controls recipients. Respect each secret's expected format; check the consuming module before editing secrets.
 - On preservation hosts, `/etc/ssh` must remain preserved in initrd so SOPS can decrypt before user creation; see `modules/hosts/*/_preservation.nix`.
 

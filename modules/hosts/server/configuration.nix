@@ -11,6 +11,7 @@ in
   flake.modules.nixos.server = {
     imports = with nixos; [
       base
+      sops-host-credentials
       server-features
       ./_hardware.nix
     ];

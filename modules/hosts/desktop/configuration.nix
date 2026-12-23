@@ -11,6 +11,7 @@ in
   flake.modules.nixos.desktop = {
     imports = with nixos; [
       base
+      sops-host-credentials
       desktop-features
       ./_hardware.nix
       ./_monitors.nix

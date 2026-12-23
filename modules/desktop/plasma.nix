@@ -1,4 +1,5 @@
 {
+  # relatively minimal plasma host mostly for vms
   flake.modules.nixos.plasma =
     {
       pkgs,
@@ -36,6 +37,8 @@
         spectacle
         krdp
         dolphin-plugins
+        discover
+        qrca
       ];
 
       environment.etc."xdg/autostart/plasma-dark-mode.desktop".source =

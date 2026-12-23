@@ -11,19 +11,10 @@ in
       # brave
       # vscodium
 
-      # steam
-      # heroic
-      # discord
-      # localsend
-      # gpu-screen-recorder
-      # papers
-      # sonora
-      # mpv
-      # swayimg
-
       ssh
       pipewire
       resolved
     ];
+
   };
 }

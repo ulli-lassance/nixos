@@ -1,20 +1,12 @@
 {
   flake.modules.nixos.base =
     {
-      config,
       pkgs,
-      secretFiles,
       ...
     }:
     {
       users = {
         defaultUserShell = pkgs.fish;
-      };
-
-      sops.secrets.github_token = {
-        sopsFile = secretFiles.core;
-        owner = config.settings.user.username;
-        mode = "0400";
       };
 
       environment.variables.EDITOR = "micro";
@@ -37,10 +29,6 @@
 
         interactiveShellInit = ''
           set fish_greeting
-
-          if test -r ${config.sops.secrets.github_token.path}
-            set -gx GITHUB_TOKEN (cat ${config.sops.secrets.github_token.path})
-          end
         '';
       };
     };

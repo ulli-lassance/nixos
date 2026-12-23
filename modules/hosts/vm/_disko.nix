@@ -1,13 +1,4 @@
 { inputs, ... }:
-let
-  btrfsMount = mountpoint: {
-    inherit mountpoint;
-    mountOptions = [
-      "compress=zstd"
-      "noatime"
-    ];
-  };
-in
 {
   imports = [ inputs.disko.nixosModules.disko ];
 
@@ -30,24 +21,12 @@ in
         root = {
           size = "100%";
           content = {
-            type = "btrfs";
-            subvolumes = {
-              "@root" = btrfsMount "/";
-              "@home" = btrfsMount "/home";
-              "@nix" = btrfsMount "/nix";
-              "@log" = btrfsMount "/var/log";
-              "@persistant" = btrfsMount "/persistant";
-            };
+            type = "filesystem";
+            format = "ext4";
+            mountpoint = "/";
           };
         };
       };
     };
-  };
-
-  fileSystems = {
-    "/home".neededForBoot = true;
-    "/nix".neededForBoot = true;
-    "/persistant".neededForBoot = true;
-    "/var/log".neededForBoot = true;
   };
 }

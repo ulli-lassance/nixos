@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.flake.modules.nixos) base-sops;
+  inherit (config.flake.modules.nixos) sops;
 in
 {
   flake.modules.nixos.samba =
@@ -15,7 +15,7 @@ in
       inherit (config.settings.user) username;
     in
     {
-      imports = [ base-sops ];
+      imports = [ sops ];
 
       config = {
         sops.secrets.samba_password = {

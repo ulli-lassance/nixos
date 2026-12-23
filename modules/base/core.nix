@@ -1,10 +1,5 @@
-{ config, ... }:
 {
   flake.modules.nixos.base = { lib, ... }: {
-    imports = [
-      config.flake.modules.nixos.base-sops
-    ];
-
     documentation.nixos.enable = false;
     environment.defaultPackages = lib.mkForce [ ];
     programs.nano.enable = lib.mkForce false;

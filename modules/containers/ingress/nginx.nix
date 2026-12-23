@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.flake.modules.nixos) base-sops;
+  inherit (config.flake.modules.nixos) sops;
 in
 {
   flake.modules.nixos.containers =
@@ -21,7 +21,7 @@ in
       acmeEnv = config.sops.templates."acme-cloudflare.env".path;
     in
     {
-      imports = [ base-sops ];
+      imports = [ sops ];
 
       options.settings.containers.ingress.domain = lib.mkOption {
         type = lib.types.str;

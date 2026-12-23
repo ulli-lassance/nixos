@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  inherit (config.flake.modules.nixos) base-sops;
+  inherit (config.flake.modules.nixos) sops;
 in
 {
   flake.modules.nixos.wireguard-client =
@@ -33,7 +33,7 @@ in
           };
     in
     {
-      imports = [ base-sops ];
+      imports = [ sops ];
 
       options.settings.wireguard.clients = lib.mkOption {
         default = { };
