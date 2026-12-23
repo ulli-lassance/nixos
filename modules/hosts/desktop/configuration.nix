@@ -23,7 +23,7 @@ in
       flakePath = "/home/ulli/Projects/nixos";
     };
 
-    networking.hostName = "nixos-btw";
+    networking.hostName = "desktop";
     system.stateVersion = "26.11";
   };
 }

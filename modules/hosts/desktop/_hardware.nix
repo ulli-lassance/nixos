@@ -5,6 +5,11 @@
   ...
 }:
 {
+  services.udev.extraHwdb = ''
+    evdev:input:b0003v*p*e*-e0,1,4,*
+     KEYBOARD_KEY_70039=esc
+  '';
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true; # needed for Steam/Wine
