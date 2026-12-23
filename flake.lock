@@ -153,6 +153,28 @@
         "type": "github"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "noctalia",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797970222,
+        "narHash": "sha256-c3d3sPrJdvZdQvX9t0ldSsoyZvVbfnsw3Aw7dfHZaFY=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "08f992f713962ef8c0be52b3f862d61692b17686",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "ref": "cachix",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "mango": {
       "inputs": {
         "flake-parts": [
@@ -273,6 +295,7 @@
         "disko": "disko",
         "flake-parts": "flake-parts",
         "hjem": "hjem",
+        "luciole": "luciole",
         "mango": "mango",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",

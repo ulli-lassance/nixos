@@ -34,6 +34,11 @@
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
+      inputs.nixpkgs.follows = "noctalia/nixpkgs";
+    };
+
     umbriel = {
       url = "github:noctalia-dev/umbriel/cachix";
       inputs.nixpkgs.follows = "noctalia/nixpkgs";
