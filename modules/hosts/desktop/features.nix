@@ -20,6 +20,11 @@
       discord
       localsend
       luciole
+      qalculate
+      # qbittorrent
+      # inkscape
+      pinta
+      # libreoffice
 
       # media programs
       gpu-screen-recorder
