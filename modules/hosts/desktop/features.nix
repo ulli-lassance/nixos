@@ -42,7 +42,6 @@
       ssh
       # virt-manager
       # bluetooth
-      # tuned
       pipewire
       microphone
       resolved

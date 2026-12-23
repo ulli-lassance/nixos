@@ -19,7 +19,7 @@ in
 
     settings.user.username = "ulli";
 
-    networking.hostName = "vm-nixos";
+    networking.hostName = "vm";
     system.stateVersion = "26.11";
   };
 }

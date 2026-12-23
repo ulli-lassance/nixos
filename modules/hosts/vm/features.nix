@@ -1,33 +1,27 @@
 { config, ... }:
+let
+  inherit (config.flake.modules) nixos;
+in
 {
   flake.modules.nixos.vm-features = {
-    imports = with config.flake.modules.nixos; [
-      greetd
+    imports = with nixos; [
       fonts
-      theme
       xdg
-      mango
-      noctalia
-      brave
-      alacritty
-      vscodium
+      plasma
+      # brave
+      # vscodium
 
-      steam
-      heroic
-      discord
+      # steam
+      # heroic
+      # discord
       # localsend
-      luciole
-      gpu-screen-recorder
-      papers
-      sonora
-      mpv
-      swayimg
+      # gpu-screen-recorder
+      # papers
+      # sonora
+      # mpv
+      # swayimg
 
-      keyring
       ssh
-      # virt-manager
-      # bluetooth
-      tuned
       pipewire
       resolved
     ];
