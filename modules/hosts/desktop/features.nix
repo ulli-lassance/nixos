@@ -46,7 +46,6 @@
       pipewire
       microphone-filter
       resolved
-      lix
       desktop-vpn
     ];
   };
