@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -19,9 +18,7 @@
   powerManagement.cpuFreqGovernor = lib.mkDefault "performance";
 
   boot = {
-    # kernelPackages = pkgs.linuxPackages_latest;
-
-    kernelPackages = inputs.chaotic.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages_cachyos;
+    kernelPackages = pkgs.linuxPackages_latest;
 
     kernel.sysctl = {
       "kernel.sched_autogroup_enabled" = 1;
