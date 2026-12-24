@@ -5,9 +5,8 @@ shadow = true
 # Floating
 [[window_rule]]
 match.app_id = [
-    "^xdg-desktop-portal-gtk$",
-    '^org\.gnome\.FileRoller$',
-    '^org\.gnome\.seahorse\.Application$',
+    '^dev\.noctalia\.UmbrielSharePicker$',
+    "^(kvantummanager|Kvantum Manager)$",
     "^qalculate-gtk$",
     "^qt6ct$",
     "^nwg-look$",
@@ -43,11 +42,6 @@ vrr = "always"
 match.app_id = [ "^brave" , "^firefox$", "^librewolf$"]
 default_scrolling_extent = 1.0
 windowed_fullscreen = true
-
-# Hide from screencast
-[[window_rule]]
-# match.app_id = [ "^vesktop$" ]
-block_capture = true
 
 # Picture-in-Picture
 [[window_rule]]
