@@ -44,13 +44,13 @@ Format only edited Nix files with `nix fmt <files…>` (`nixfmt-tree`). An uncac
 - Desktop and server import `sops-host-credentials`; keep `base` usable on the VM without SOPS.
 - Import the `sops` feature to receive `secretFiles` from `modules/system/secrets.nix`. Set `sopsFile = secretFiles.<file>` on each secret; never set a default.
 - Password hashes need `neededForUsers = true`. Keep `/etc/ssh` preserved with `inInitrd = true` so SOPS has the host key before user creation.
-- Only desktop imports preservation. Keep non-regenerable state with its feature. On other hosts the option is absent, so `mkIf` alone is insufficient. Follow `modules/base/hjem.nix` (the spelling `/persistant` is intentional):
+- Only desktop imports preservation. Keep non-regenerable state with its feature under `/persist`. On other hosts the option is absent, so `mkIf` alone is insufficient. Follow `modules/base/hjem.nix`:
 
   ```nix
   config = {
     hj.enable = true;
   } // lib.optionalAttrs (options ? preservation) {
-    preservation.preserveAt."/persistant".directories =
+    preservation.preserveAt."/persist".directories =
       lib.mkIf (config.preservation.enable && config.hj.enable) [ "/var/lib/hjem" ];
   };
   ```

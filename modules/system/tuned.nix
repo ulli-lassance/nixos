@@ -19,7 +19,7 @@
         };
       }
       // lib.optionalAttrs (options ? preservation) {
-        preservation.preserveAt."/persistant" =
+        preservation.preserveAt."/persist" =
           lib.mkIf (config.preservation.enable && config.services.tuned.enable)
             {
               directories = [ "/var/lib/tuned" ];

@@ -1,5 +1,8 @@
 # Install the preservation desktop
 
+For an existing desktop that uses `/persistant`, follow the
+[migration guide](MIGRATE-PERSIST.md).
+
 1. Boot the NixOS ISO in UEFI mode. Open Bash in the flake root (the directory
    containing `flake.nix`). Use `lsblk` to confirm `/dev/nvme0n1` is the desktop
    disk you intend to erase. The secondary SSD mounts are on other disks and
@@ -19,7 +22,7 @@
 
    ```bash
    key=/path/to/desktop/ssh_host_ed25519_key
-   dest=/mnt/persistant/etc/ssh/ssh_host_ed25519_key
+   dest=/mnt/persist/etc/ssh/ssh_host_ed25519_key
    sudo install -D -m 0600 "$key" "$dest" &&
      sudo install -D -m 0644 "$key.pub" "$dest.pub"
    ```
@@ -48,7 +51,7 @@
    reboot from the desktop disk:
 
    ```bash
-   sudo mount --mkdir --bind /mnt/persistant/etc/ssh /mnt/etc/ssh &&
+   sudo mount --mkdir --bind /mnt/persist/etc/ssh /mnt/etc/ssh &&
      sudo nixos-install --no-root-passwd --no-channel-copy \
        --flake "path:$PWD#desktop"
    ```

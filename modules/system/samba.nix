@@ -83,7 +83,7 @@ in
         };
       }
       // lib.optionalAttrs (options ? preservation) {
-        preservation.preserveAt."/persistant".directories = lib.mkIf (
+        preservation.preserveAt."/persist".directories = lib.mkIf (
           config.preservation.enable && config.services.samba.enable
         ) [ "/var/lib/samba" ];
       };

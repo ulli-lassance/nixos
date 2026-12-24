@@ -36,7 +36,7 @@ in
               "@home" = btrfsMount "/home";
               "@nix" = btrfsMount "/nix";
               "@log" = btrfsMount "/var/log";
-              "@persistant" = btrfsMount "/persistant";
+              "@persist" = btrfsMount "/persist";
             };
           };
         };
@@ -47,7 +47,7 @@ in
   fileSystems = {
     "/home".neededForBoot = true;
     "/nix".neededForBoot = true;
-    "/persistant".neededForBoot = true;
+    "/persist".neededForBoot = true;
     "/var/log".neededForBoot = true;
   };
 }

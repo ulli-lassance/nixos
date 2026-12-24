@@ -51,14 +51,12 @@
             __GL_SHADER_DISK_CACHE_SIZE = "12000000000";
           };
           extraPreBwrapCmds = ''
-            steamCacheDir="''${XDG_CACHE_HOME:-$HOME/.cache}/steam"
-            mkdir -p "$HOME/.local/var/steam-home" "$steamCacheDir" || exit
+            mkdir -p "$HOME/.local/var/steam-home" || exit
             # The bind hides directories in the real home, including the caller's cwd.
             cd -- "$HOME" || exit
           '';
           extraBwrapArgs = [
             ''--bind "$HOME/.local/var/steam-home" "$HOME"''
-            ''--bind "$steamCacheDir" "$HOME/.cache"''
             config.settings.proton.bwrapArg
             "--unsetenv XDG_CACHE_HOME"
             "--unsetenv XDG_CONFIG_HOME"

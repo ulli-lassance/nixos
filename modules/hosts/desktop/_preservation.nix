@@ -77,7 +77,7 @@ in
 
   preservation = {
     enable = true;
-    preserveAt."/persistant" = {
+    preserveAt."/persist" = {
       directories = [
         {
           # SOPS needs the SSH host key during activation, before user creation.

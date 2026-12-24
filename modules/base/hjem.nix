@@ -13,15 +13,14 @@
         (lib.mkAliasOptionModule [ "hj" ] [ "hjem" "users" config.settings.user.username ])
       ];
 
-      config =
-        {
-          hjem.clobberByDefault = lib.mkDefault true;
-          hj.enable = true;
-        }
-        // lib.optionalAttrs (options ? preservation) {
-          preservation.preserveAt."/persistant".directories =
-            lib.mkIf (config.preservation.enable && config.hj.enable)
-              [ "/var/lib/hjem" ];
-        };
+      config = {
+        hjem.clobberByDefault = lib.mkDefault true;
+        hj.enable = true;
+      }
+      // lib.optionalAttrs (options ? preservation) {
+        preservation.preserveAt."/persist".directories = lib.mkIf (
+          config.preservation.enable && config.hj.enable
+        ) [ "/var/lib/hjem" ];
+      };
     };
 }

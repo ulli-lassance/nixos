@@ -30,7 +30,7 @@
       }
       // lib.optionalAttrs (options ? preservation) {
         # tuigreet --remember and --remember-user-session store their selections here.
-        preservation.preserveAt."/persistant".directories =
+        preservation.preserveAt."/persist".directories =
           lib.mkIf (config.preservation.enable && config.services.greetd.enable)
             [
               {

@@ -33,7 +33,7 @@
         users.users.${config.settings.user.username}.extraGroups = [ "libvirtd" ];
       }
       // lib.optionalAttrs (options ? preservation) {
-        preservation.preserveAt."/persistant".directories = lib.mkIf (
+        preservation.preserveAt."/persist".directories = lib.mkIf (
           config.preservation.enable && config.virtualisation.libvirtd.enable
         ) [ "/var/lib/libvirt" ];
       };

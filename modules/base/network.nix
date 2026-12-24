@@ -28,7 +28,7 @@
         };
       }
       // lib.optionalAttrs (options ? preservation) {
-        preservation.preserveAt."/persistant".directories =
+        preservation.preserveAt."/persist".directories =
           lib.mkIf (config.preservation.enable && config.networking.networkmanager.enable)
             [
               "/var/lib/NetworkManager"

@@ -23,7 +23,7 @@
         };
       }
       // lib.optionalAttrs (options ? preservation) {
-        preservation.preserveAt."/persistant".directories =
+        preservation.preserveAt."/persist".directories =
           lib.mkIf (config.preservation.enable && config.hardware.bluetooth.enable)
             [
               {
