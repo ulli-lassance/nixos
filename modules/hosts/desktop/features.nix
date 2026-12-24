@@ -15,6 +15,7 @@
       brave
       alacritty
       vscodium
+      nxdg
       discord
       localsend
       luciole
@@ -43,7 +44,7 @@
       # virt-manager
       # bluetooth
       pipewire
-      microphone
+      microphone-filter
       resolved
       lix
       desktop-vpn

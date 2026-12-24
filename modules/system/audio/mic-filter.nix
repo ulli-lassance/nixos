@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.microphone =
+  flake.modules.nixos.microphone-filter =
     { pkgs, ... }:
     let
       peaking = freq: gain: q: {

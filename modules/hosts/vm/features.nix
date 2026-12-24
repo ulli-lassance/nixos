@@ -15,6 +15,5 @@ in
       pipewire
       resolved
     ];
-
   };
 }

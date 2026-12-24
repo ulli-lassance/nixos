@@ -20,7 +20,7 @@
           use-xdg-base-directories = true;
 
           trusted-users = [
-            "${config.settings.user.username}"
+            "@wheel"
           ];
 
           extra-substituters = [ ];
