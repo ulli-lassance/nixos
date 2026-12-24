@@ -1,8 +1,5 @@
 # Install the preservation desktop
 
-For an existing desktop that uses `/persistant`, follow the
-[migration guide](MIGRATE-PERSIST.md).
-
 1. Boot the NixOS ISO in UEFI mode. Open Bash in the flake root (the directory
    containing `flake.nix`). Use `lsblk` to confirm `/dev/nvme0n1` is the desktop
    disk you intend to erase. The secondary SSD mounts are on other disks and
