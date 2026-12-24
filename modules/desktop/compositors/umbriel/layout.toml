@@ -14,8 +14,15 @@ default_extent_fraction = 0.5
 center_underfull_strip = true
 center_focused = "never"
 
+[layout.stacking]
+drop_zones = true
 
 [overview]
-zoom = 0.5
+zoom = 0.4
 scroll_factor_horizontal = 0.9
 scroll_factor_vertical = 0.9
+close_buttons = false
+titles = false
+
+[overview.switcher]
+style = "grid"

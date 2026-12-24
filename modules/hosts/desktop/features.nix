@@ -8,7 +8,7 @@
       xdg
 
       # desktop
-      mango
+      umbriel
       noctalia
 
       # programs

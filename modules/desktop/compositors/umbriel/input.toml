@@ -16,7 +16,6 @@ enabled = false
 [input.focus]
 follows_mouse = "off"
 
-
 [input.cursor]
 size = 24
 follows_focus = false

@@ -2,6 +2,7 @@
 match.is_floating = true
 shadow = true
 
+# Floating
 [[window_rule]]
 match.app_id = [
     "^xdg-desktop-portal-gtk$",
@@ -10,40 +11,45 @@ match.app_id = [
     "^qalculate-gtk$",
     "^qt6ct$",
     "^nwg-look$",
-    "^steamwebhelper$",
     "^brave-[a-z]+-Default$",
 ]
 default_floating = true
 
 [[window_rule]]
-match.app_id = ['^dev\.noctalia\.luciole-chooser$', "^floating-term$"]
+match.app_id = ['^dev\.noctalia\.luciole-chooser$', "^xdg-desktop-portal-gtk$", "^floating-term$"]
 default_floating = true
 default_floating_size_px = { width = 1100, height = 700 }
 
+# Steam things
 [[window_rule]]
-match.app_id = "^nemo$"
-match.title = " Properties$"
+match.title = [ "^Steam Settings$", "^steamwebhelper$" ]
 default_floating = true
-
-[[window_rule]]
-match.title = "^Steam Settings$"
-default_floating = true
-
 [[window_rule]]
 match.title = "^Friends List$"
 default_floating = true
 default_floating_size_px = { width = 360, height = 720 }
 
+# Games
 [[window_rule]]
 match.app_id = ["^steam_app_.*$", '^ffxiv_dx11\.exe$']
 default_floating = false
 default_fullscreen = true
 default_scrolling_extent = 1.0
+confine_pointer = true
+vrr = "always"
 
+# Browser rules
 [[window_rule]]
-match.app_id = "^brave"
+match.app_id = [ "^brave" , "^firefox$", "^librewolf$"]
 default_scrolling_extent = 1.0
+windowed_fullscreen = true
 
+# Hide from screencast
+[[window_rule]]
+# match.app_id = [ "^vesktop$" ]
+block_capture = true
+
+# Picture-in-Picture
 [[window_rule]]
 match.title = [
     "[Pp][Ii][Cc][Tt][Uu][Rr][Ee][- ][Ii][Nn][- ][Pp][Ii][Cc][Tt][Uu][Rr][Ee]",
@@ -53,14 +59,16 @@ default_floating = true
 default_pinned = true
 default_focused = false
 focus_on_activate = false
+# border_width = 0
+default_position = { x = 12, y = 12, anchor = "bottom_right" }
 default_floating_size_px = { width = 720, height = 405 }
-border_color_focused = "#31225eff"
 
 [[window_rule]]
 match.app_id = '^dev\.noctalia\.Noctalia$'
 default_floating = true
 default_floating_size_px = { width = 1080, height = 920 }
 
-[[layer_rule]]
-match.namespace = '^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$'
-blur = false
+# OBS keeps running on another workspace
+[[window_rule]]
+match.app_id = "^obs$"
+background_render = true
