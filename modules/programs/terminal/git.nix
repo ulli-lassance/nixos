@@ -7,8 +7,6 @@
     {
       programs.git.enable = true;
 
-      programs.lazygit.enable = true;
-
       hj.xdg.config.files."git/config".text = lib.generators.toGitINI {
         user = {
           name = gitName;

@@ -1,5 +1,5 @@
 {
-  # relatively minimal plasma host mostly for vms
+  # relatively minimal plasma desktop mostly for vms
   flake.modules.nixos.plasma =
     {
       pkgs,
