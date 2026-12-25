@@ -1,0 +1,38 @@
+{
+  "editor.fontFamily": "JetBrainsMono Nerd Font Mono",
+  "editor.fontSize": 16.0,
+  "editor.unicodeHighlight.allowedCharacters": {
+    "u001b": true
+  },
+  "editor.wordWrap": "on",
+  "git.autofetch": true,
+  "git.openRepositoryInParentFolders": "always",
+  "git.suggestSmartCommit": false,
+  "security.workspace.trust.enabled": false,
+  "telemetry.editStats.enabled": false,
+  "telemetry.feedback.enabled": false,
+  "window.newWindowProfile": "Default",
+  "window.zoomLevel": 0.6,
+  "workbench.startupEditor": "none",
+  "nix.enableLanguageServer": true,
+  "nix.serverPath": "nil",
+  "nix.serverSettings": {
+    "nil": {
+      "diagnostics": {},
+      "formatting": {
+        "command": [
+          "nixfmt"
+        ]
+      },
+      "nix": {
+        "flake": {
+          "autoArchive": false,
+          "autoEvalInputs": false
+        }
+      }
+    }
+  },
+  "update.showReleaseNotes": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "window.titleBarStyle": "native"
+}

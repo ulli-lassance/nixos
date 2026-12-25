@@ -2,6 +2,7 @@
   flake.modules.nixos.base =
     {
       config,
+      pkgs,
       ...
     }:
     {
@@ -9,6 +10,8 @@
       environment.sessionVariables.NIXPKGS_ALLOW_UNFREE = "1";
 
       nix = {
+        package = pkgs.nixVersions.latest;
+        optimise.automatic = true;
         settings = {
           auto-optimise-store = true;
 
@@ -17,6 +20,7 @@
             "flakes"
           ];
 
+          # removes ~/.nix-profile and ~/.nix-defexpr
           use-xdg-base-directories = true;
 
           trusted-users = [
@@ -36,7 +40,7 @@
         flake = config.settings.user.flakePath;
         clean = {
           enable = true;
-          extraArgs = "--keep 10 --optimise";
+          extraArgs = "--keep-since 5d --keep 5";
         };
       };
     };

@@ -1,10 +1,14 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
 }:
 {
+  # so you dont build the cachyos kernel
+  imports = [ inputs.chaotic.nixosModules.nyx-cache ];
+
   services.udev.extraHwdb = ''
     evdev:input:b0003v*p*e*-e0,1,4,*
      KEYBOARD_KEY_70039=esc
@@ -18,7 +22,8 @@
   powerManagement.cpuFreqGovernor = lib.mkDefault "performance";
 
   boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
+    # kernelPackages = pkgs.linuxPackages_latest;
+    kernelPackages = inputs.chaotic.legacyPackages.x86_64-linux.linuxPackages_cachyos;
 
     kernel.sysctl = {
       "kernel.sched_autogroup_enabled" = 1;
