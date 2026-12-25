@@ -1,3 +1,7 @@
+{ config, inputs, ... }:
+let
+  inherit (config.flake.modules) nixos;
+in
 {
   flake.modules.nixos.heroic =
     {
@@ -7,6 +11,7 @@
       ...
     }:
     let
+      packages = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
       proton = config.settings.proton;
       # Heroic passes the discovery directory as PROTONPATH. Give UMU the
       # actual store path before it checks toolmanifest.vdf.
@@ -24,16 +29,13 @@
       '';
     in
     {
-      imports = [
-        ./_mangohud.nix
-        ./_proton.nix
-      ];
+      imports = [ nixos.proton ];
 
       environment.systemPackages = [
         (pkgs.heroic.override {
           extraPkgs = _: [
             proton.mountPoint
-            config.settings.mangohud.package
+            packages.mangohud-configured
             umu
           ];
           extraBwrapArgs = [ proton.bwrapArg ];

@@ -1,4 +1,7 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
+let
+  inherit (config.flake.modules) nixos;
+in
 {
   flake.modules.nixos.steam =
     {
@@ -7,11 +10,12 @@
       pkgs,
       ...
     }:
+    let
+      packages = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
+      proton = config.settings.proton;
+    in
     {
-      imports = [
-        ./_mangohud.nix
-        ./_proton.nix
-      ];
+      imports = [ nixos.proton ];
 
       programs.steam = {
         enable = true;
@@ -19,8 +23,11 @@
         remotePlay.openFirewall = true;
         dedicatedServer.openFirewall = true;
         localNetworkGameTransfers.openFirewall = true;
-        extraCompatPackages = lib.attrValues config.settings.proton.tools ++ [
-          (pkgs.callPackage (inputs.self.outPath + "/pkgs/xlm-rb") { })
+
+        # Steam discovers tools through STEAM_EXTRA_COMPAT_TOOLS_PATHS.
+        # XIVLauncher finds the same Proton builds via the mount inside Steam's FHS.
+        extraCompatPackages = lib.attrValues proton.tools ++ [
+          packages.xlm-rb
         ];
 
         # XIVLauncher-RB is downloaded by XLM and uses Steam's FHS libraries.
@@ -36,8 +43,8 @@
           wayland
           zstd
           umu-launcher-unwrapped
-          config.settings.proton.mountPoint
-          config.settings.mangohud.package
+          proton.mountPoint
+          packages.mangohud-configured
         ];
 
         # Give Steam, XLM, and games a fake home so they don't litter the real home
@@ -46,7 +53,7 @@
         package = pkgs.steam.override {
           extraEnv = {
             MANGOHUD = "1";
-            MANGOHUD_CONFIGFILE = "${config.settings.mangohud.package.configFile}";
+            MANGOHUD_CONFIGFILE = "${packages.mangohud-configured.configFile}";
             MESA_SHADER_CACHE_MAX_SIZE = "12G";
             __GL_SHADER_DISK_CACHE_SIZE = "12000000000";
           };
@@ -57,7 +64,7 @@
           '';
           extraBwrapArgs = [
             ''--bind "$HOME/.local/var/steam-home" "$HOME"''
-            config.settings.proton.bwrapArg
+            proton.bwrapArg
             "--unsetenv XDG_CACHE_HOME"
             "--unsetenv XDG_CONFIG_HOME"
             "--unsetenv XDG_DATA_HOME"

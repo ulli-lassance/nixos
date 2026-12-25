@@ -33,6 +33,7 @@ Format only edited Nix files with `nix fmt <files…>` (`nixfmt-tree`). An uncac
 
 ## Packages and user files
 
+- Keep local packages with their feature under `modules/`. Expose standalone packages via `perSystem.packages` and keep derivations in `_package.nix`.
 - Install packages via `environment.systemPackages`. Prefer `inputs.<name>.packages.${pkgs.stdenv.hostPlatform.system}` for flake packages; keep cache URLs and keys with the feature.
 - Use `inputs.self.outPath` for repo-root paths. For home paths use `config.settings.user.home` and, on hosts importing `xdg`, `config.xdg.userDirs`.
 - `hj` aliases `hjem.users.<username>`. Hjem defaults to clobbering existing files here; check ownership before adding a managed path.
@@ -60,7 +61,7 @@ Format only edited Nix files with `nix fmt <files…>` (`nixfmt-tree`). An uncac
 - Desktop selects Mango and Noctalia; VM selects Plasma without host monitor rules. Keep Mango and Umbriel independent and Umbriel off the VM.
 - Put `settings.monitors` values in the host's `_monitors.nix` (`connector` or both `make` and `model`). Each compositor's `_monitors.nix` renders the shared schema.
 - In `modules/desktop/noctalia/default.nix`, derive template IDs from installed packages and enabled compositors. Keep GTK/Qt templates off and the generated TOML source in `restartTriggers`.
-- Steam and Heroic both consume `modules/programs/gaming/{_mangohud,_proton}.nix`; check both when changing wrappers or mounts.
+- Steam and Heroic both use the `mangohud-configured` package and `nixos.proton` module; check both when changing wrappers or mounts.
 
 ## Server containers
 
