@@ -40,7 +40,30 @@ in
     };
 
   flake.modules.nixos.sops-host-credentials =
-    { config, secretFiles, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      secretFiles,
+      ...
+    }:
+    let
+      tokenPath = lib.escapeShellArg config.sops.secrets.github_token.path;
+      githubCredentialHelper = pkgs.writeShellScript "git-credential-github-token" ''
+        if [ "$1" != get ]; then
+          exit 0
+        fi
+
+        token="''${GITHUB_TOKEN:-}"
+        if [ -z "$token" ] && [ -r ${tokenPath} ]; then
+          token=$(< ${tokenPath})
+        fi
+
+        if [ -n "$token" ]; then
+          printf '%s\n' 'username=x-access-token' "password=$token"
+        fi
+      '';
+    in
     {
       imports = [ sops ];
 
@@ -64,6 +87,11 @@ in
         "${config.settings.user.username}".hashedPasswordFile = config.sops.secrets.user_password.path;
         root.hashedPasswordFile = config.sops.secrets.root_password.path;
       };
+
+      hj.xdg.config.files."git/config".value.credential."https://github.com".helper = [
+        ""
+        "${githubCredentialHelper}"
+      ];
 
       programs.fish.interactiveShellInit = ''
         if test -r ${config.sops.secrets.github_token.path}

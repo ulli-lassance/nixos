@@ -76,9 +76,7 @@
 
       hj.xdg.config.files."VSCodium/User/settings.json" = {
         source = (pkgs.formats.json { }).generate "vscodium-settings.json" settings;
-        type = "copy";
-        permissions = "0600";
-        clobber = false;
+        clobber = true;
       };
 
       hj.xdg.mime-apps.default-applications = lib.genAttrs [
