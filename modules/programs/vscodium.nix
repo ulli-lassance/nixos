@@ -28,6 +28,7 @@
         "window.zoomLevel" = 0.6;
         "workbench.startupEditor" = "none";
         "nix.enableLanguageServer" = true;
+        "nix.hiddenLanguageServerErrors" = [ "textDocument/definition" ];
         "nix.serverPath" = "nixd";
         "nix.serverSettings".nixd = {
           formatting.command = [ "nixfmt" ];

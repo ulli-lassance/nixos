@@ -39,7 +39,7 @@ vrr = "always"
 
 # Browser rules
 [[window_rule]]
-match.app_id = [ "^brave" , "^firefox$", "^librewolf$"]
+match.app_id = [ "^brave" , "^firefox", "^librewolf$"]
 default_scrolling_extent = 1.0
 windowed_fullscreen = true
 

@@ -14,7 +14,6 @@
       fontFamily = "Noto Sans";
       fontSize = 12;
       fontName = "${fontFamily} ${toString fontSize}";
-      qtFont = family: ''"${family},${toString fontSize},-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0"'';
 
       gtkSettings = {
         gtk-theme-name = gtkTheme;
@@ -55,8 +54,8 @@
         };
 
         Fonts = {
-          fixed = qtFont "JetBrainsMono Nerd Font";
-          general = qtFont fontFamily;
+          general = ''"${fontFamily},${toString fontSize},-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0"'';
+          fixed = qt6ctSettings.Fonts.general;
         };
 
         Interface = {
