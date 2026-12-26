@@ -18,6 +18,7 @@
       inherit (config.settings.user) username;
       stateDir = "${volumeDirectory}/immich";
       cacheDir = "${cacheDirectory}/immich";
+      immichVersion = "v4";
       port = "2283";
       dbUser = "immich";
       dbName = "immich";
@@ -70,6 +71,7 @@
 
           "d ${cacheDir} 0755 ${username} users -"
           "d ${cacheDir}/machine-learning 0755 ${username} users -"
+          "d ${cacheDir}/server 0755 ${username} users -"
 
           "d ${immich.uploadDirectory} 0755 ${username} users -"
         ];
@@ -103,7 +105,8 @@
         virtualisation.oci-containers.containers = {
           immich-postgres = {
             autoStart = true;
-            image = "ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23";
+            # Remove the -upgrade suffix after verifying the PostgreSQL 14 -> 19 migration.
+            image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade";
 
             environmentFiles = [ config.sops.templates."immich-db.env".path ];
 
@@ -114,7 +117,7 @@
             };
 
             volumes = [
-              "${stateDir}/postgres:/var/lib/postgresql/data"
+              "${stateDir}/postgres:/var/lib/postgresql"
             ];
 
             networks = [ "immich-net" ];
@@ -138,7 +141,7 @@
               "io.containers.autoupdate" = "registry";
             };
 
-            image = "ghcr.io/immich-app/immich-machine-learning:release${
+            image = "ghcr.io/immich-app/immich-machine-learning:${immichVersion}${
               lib.optionalString (renderDevice != null) "-openvino"
             }";
 
@@ -161,7 +164,7 @@
               "io.containers.autoupdate" = "registry";
             };
 
-            image = "ghcr.io/immich-app/immich-server:release";
+            image = "ghcr.io/immich-app/immich-server:${immichVersion}";
 
             # Keep uploads and generated files owned by the host user instead of
             # root; the image has no PUID/PGID support.
@@ -174,11 +177,12 @@
               DB_USERNAME = dbUser;
               DB_DATABASE_NAME = dbName;
               REDIS_HOSTNAME = "immich-valkey";
-              IMMICH_MACHINE_LEARNING_URL = "http://immich-machine-learning:3003";
+              IMMICH_CONFIG_MACHINE_LEARNING_URLS = "http://immich-machine-learning:3003";
             };
 
             volumes = [
               "${immich.uploadDirectory}:/data"
+              "${cacheDir}/server:/cache"
             ]
             ++ lib.optional (immich.externalPhotos != null) "${immich.externalPhotos}:/external_photos"
             ++ [
