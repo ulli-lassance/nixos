@@ -105,8 +105,7 @@
         virtualisation.oci-containers.containers = {
           immich-postgres = {
             autoStart = true;
-            # Remove the -upgrade suffix after verifying the PostgreSQL 14 -> 19 migration.
-            image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade";
+            image = "ghcr.io/immich-app/postgres:19-vectorchord1.5.0";
 
             environmentFiles = [ config.sops.templates."immich-db.env".path ];
 
