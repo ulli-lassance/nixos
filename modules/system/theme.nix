@@ -7,42 +7,56 @@
       ...
     }:
     let
+      gtkTheme = "adw-gtk3-dark";
+      iconTheme = "Papirus-Dark";
+      cursorTheme = "Bibata-Modern-Ice";
+      cursorSize = 24;
+      fontFamily = "Noto Sans";
+      fontSize = 12;
+      fontName = "${fontFamily} ${toString fontSize}";
+      qtFont = family: ''"${family},${toString fontSize},-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0"'';
+
       gtkSettings = {
-        "gtk-theme-name" = "adw-gtk3-dark";
-        "gtk-icon-theme-name" = "Papirus-Dark";
-        "gtk-font-name" = "Noto Sans 12";
-        "gtk-cursor-theme-name" = "Bibata-Modern-Ice";
-        "gtk-cursor-theme-size" = 24;
-        "gtk-sound-theme-name" = "default";
-        "gtk-error-bell" = 0;
-        "gtk-application-prefer-dark-theme" = 1;
+        gtk-theme-name = gtkTheme;
+        gtk-icon-theme-name = iconTheme;
+        gtk-font-name = fontName;
+        gtk-cursor-theme-name = cursorTheme;
+        gtk-cursor-theme-size = cursorSize;
+        gtk-sound-theme-name = "default";
+        gtk-error-bell = 0;
       };
 
       gtk3Settings = gtkSettings // {
-        "gtk-toolbar-style" = "GTK_TOOLBAR_ICONS";
-        "gtk-toolbar-icon-size" = "GTK_ICON_SIZE_LARGE_TOOLBAR";
-        "gtk-button-images" = 0;
-        "gtk-menu-images" = 0;
-        "gtk-enable-event-sounds" = 0;
-        "gtk-enable-input-feedback-sounds" = 0;
-        "gtk-xft-antialias" = 1;
-        "gtk-xft-hinting" = 1;
-        "gtk-xft-hintstyle" = "hintfull";
-        "gtk-xft-rgba" = "rgb";
+        gtk-application-prefer-dark-theme = 1;
+        gtk-toolbar-style = "GTK_TOOLBAR_ICONS";
+        gtk-toolbar-icon-size = "GTK_ICON_SIZE_LARGE_TOOLBAR";
+        gtk-button-images = 0;
+        gtk-menu-images = 0;
+        gtk-enable-event-sounds = 0;
+        gtk-enable-input-feedback-sounds = 0;
+        gtk-xft-antialias = 1;
+        gtk-xft-hinting = 1;
+        gtk-xft-hintstyle = "hintfull";
+        gtk-xft-rgba = "rgb";
+      };
+
+      gtk4Settings = gtkSettings // {
+        gtk-interface-color-scheme = "dark";
       };
 
       qt6ctSettings = {
         Appearance = {
+          # qt6ct saves the style's palette here when applying “Style colors”.
           color_scheme_path = "${config.hj.xdg.config.directory}/qt6ct/style-colors.conf";
           custom_palette = true;
-          icon_theme = "Papirus-Dark";
+          icon_theme = iconTheme;
           standard_dialogs = "xdgdesktopportal";
           style = "kvantum";
         };
 
         Fonts = {
-          fixed = ''"JetBrainsMono Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0"'';
-          general = ''"Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0"'';
+          fixed = qtFont "JetBrainsMono Nerd Font";
+          general = qtFont fontFamily;
         };
 
         Interface = {
@@ -78,18 +92,15 @@
         qt6Packages.qtstyleplugin-kvantum
       ];
 
-      qt = {
-        enable = true;
-      };
+      qt.enable = true;
 
       environment.sessionVariables = {
         QT_QPA_PLATFORMTHEME = "qt6ct";
-        QT_STYLE_OVERRIDE = "kvantum";
-        XCURSOR_THEME = "Bibata-Modern-Ice";
-        XCURSOR_SIZE = "24";
+        XCURSOR_THEME = cursorTheme;
+        XCURSOR_SIZE = toString cursorSize;
       };
 
-      xdg.icons.fallbackCursorThemes = [ "Bibata-Modern-Ice" ];
+      xdg.icons.fallbackCursorThemes = [ cursorTheme ];
 
       programs.dconf = {
         enable = true;
@@ -97,11 +108,11 @@
           {
             settings."org/gnome/desktop/interface" = {
               color-scheme = "prefer-dark";
-              cursor-size = lib.gvariant.mkInt32 24;
-              cursor-theme = "Bibata-Modern-Ice";
-              font-name = "Noto Sans 12";
-              gtk-theme = "adw-gtk3-dark";
-              icon-theme = "Papirus-Dark";
+              cursor-size = lib.gvariant.mkInt32 cursorSize;
+              cursor-theme = cursorTheme;
+              font-name = fontName;
+              gtk-theme = gtkTheme;
+              icon-theme = iconTheme;
             };
           }
         ];
@@ -109,12 +120,15 @@
 
       hj.xdg.config.files = {
         "gtk-3.0/settings.ini".text = toINI { Settings = gtk3Settings; };
-        "gtk-4.0/settings.ini".text = toINI { Settings = gtkSettings; };
+        "gtk-4.0/settings.ini".text = toINI { Settings = gtk4Settings; };
 
+        # For sessions using xsettingsd.
         "xsettingsd/xsettingsd.conf".text = ''
-          Net/ThemeName "adw-gtk3-dark"
-          Net/IconThemeName "Papirus-Dark"
-          Gtk/CursorThemeName "Bibata-Modern-Ice"
+          Net/ThemeName "${gtkTheme}"
+          Net/IconThemeName "${iconTheme}"
+          Gtk/FontName "${fontName}"
+          Gtk/CursorThemeName "${cursorTheme}"
+          Gtk/CursorThemeSize ${toString cursorSize}
           Net/SoundThemeName "default"
           Net/EnableEventSounds 0
           Net/EnableInputFeedbackSounds 0

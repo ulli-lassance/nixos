@@ -1,16 +1,11 @@
 {
   flake.modules.nixos.base =
-    {
-      config,
-      pkgs,
-      ...
-    }:
+    { config, ... }:
     {
       nixpkgs.config.allowUnfree = true;
       environment.sessionVariables.NIXPKGS_ALLOW_UNFREE = "1";
 
       nix = {
-        package = pkgs.nixVersions.latest;
         optimise.automatic = true;
         settings = {
           auto-optimise-store = true;
