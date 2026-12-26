@@ -8,7 +8,7 @@
         nativeBuildInputs = [ pkgs.makeWrapper ];
         postBuild = ''
           wrapProgram "$out/bin/eza" \
-            --add-flags "--icons --group-directories-first --header --octal-permissions --no-permissions --hyperlink --no-quotes"
+            --add-flags "--icons --group-directories-first --hyperlink --no-quotes"
         '';
       };
 

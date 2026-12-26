@@ -13,3 +13,12 @@ import = [
     "~/.config/alacritty/themes/default.toml",
     "~/.config/alacritty/themes/noctalia.toml",
 ]
+
+# Lesolve links without the portal
+[[hints.enabled]]
+regex = '(ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\u{0000}-\u{001F}\u{007F}-\u{009F}<>"\s{-}\^⟨⟩`\\]+'
+hyperlinks = true
+post_processing = true
+command = { program = "env", args = ["-u", "NIXOS_XDG_OPEN_USE_PORTAL", "xdg-open"] }
+mouse = { enabled = true }
+binding = { key = "O", mods = "Control|Shift" }

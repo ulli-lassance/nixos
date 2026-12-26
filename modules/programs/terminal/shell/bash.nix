@@ -8,9 +8,9 @@
 
       promptInit = ''
         if [[ $TERM == dumb ]]; then
-          PS1='[bash] \u@\h \w '
+          PS1='[bash] \u@\h \w'
         else
-          PS1='\[\e[33m\][bash]\[\e[0m\] \[\e[32m\]\u\[\e[0m\]@\[\e[36m\]\h\[\e[0m\] \[\e[34;1m\]\w\[\e[0m\] '
+          PS1='\[\e[33m\][bash]\[\e[0m\] \[\e[32m\]\u\[\e[0m\]@\h \[\e[32m\]\w\[\e[0m\]'
         fi
 
         if (( EUID )); then

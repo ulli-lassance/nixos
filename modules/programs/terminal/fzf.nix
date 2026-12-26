@@ -9,7 +9,9 @@
     {
       programs.fzf.fuzzyCompletion = true;
 
-      # enable fzf-fish of using fish
+      environment.variables.FZF_DEFAULT_OPTS = "--color=16";
+
+      # Let fzf-fish configure its own keybindings.
       environment.systemPackages = lib.optional config.programs.fish.enable pkgs.fishPlugins.fzf-fish;
     };
 }

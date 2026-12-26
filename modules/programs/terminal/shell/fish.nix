@@ -23,8 +23,17 @@
       programs.fish = {
         enable = true;
 
+        shellAbbrs = {
+          clean = "nh clean all";
+          sl = "ls";
+          mime = "xdg-mime query filetype";
+          ping = "ping -c 5";
+          open = "xdg-open";
+        };
+
         interactiveShellInit = ''
           set fish_greeting
+          builtin status get-file functions/fish_prompt.fish | source
         '';
       };
     };
