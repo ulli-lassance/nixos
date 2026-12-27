@@ -12,6 +12,29 @@
       ];
 
       policies = {
+        # Restore the session and use a blank page for Home and new tabs
+        RestoreOnStartup = 1;
+        HomepageIsNewTabPage = true;
+        NewTabPageLocation = "about:blank";
+
+        # Browser preferences
+        BookmarkBarEnabled = false;
+        DefaultBrowserSettingEnabled = false;
+        DefaultNotificationsSetting = 2;
+        BackgroundModeEnabled = false;
+
+        # Disable password manager and autofill
+        PasswordManagerEnabled = false;
+        AutofillAddressEnabled = false;
+        AutofillCreditCardEnabled = false;
+
+        # Spellcheck
+        SpellcheckEnabled = true;
+        SpellcheckLanguage = [
+          "en-US"
+          "pt-BR"
+        ];
+
         # Rewards, VPN, Wallet, Tor, and crypto features
         BraveRewardsDisabled = true;
         BraveVPNDisabled = true;

@@ -8,7 +8,7 @@ in
       fonts
       xdg
       plasma
-      # brave
+      brave
       # vscodium
 
       ssh
