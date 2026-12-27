@@ -49,38 +49,37 @@ in
 
         services.samba = {
           enable = true;
-          openFirewall = true;
-          settings = {
-            global = {
-              workgroup = "WORKGROUP";
-              "server string" = "n150";
-              "netbios name" = "n150";
-              "security" = "user";
-              "guest account" = "nobody";
-              "map to guest" = "bad user";
+          nmbd.enable = false;
+          winbindd.enable = false;
 
-              "map archive" = "no";
-              "map hidden" = "no";
-              "map system" = "no";
-              "store dos attributes" = "yes";
-            };
-            storage = {
-              path = "${config.settings.user.home}";
-              browseable = "yes";
-              "writeable" = "yes";
-              "guest ok" = "no";
-              "force user" = username;
-              "create mask" = "0644";
-              "directory mask" = "0755";
-            };
+          settings.global."smb ports" = "445";
+          settings.storage = {
+            path = config.settings.user.home;
+            browseable = "yes";
+            "read only" = "no";
+            "guest ok" = "no";
+            "valid users" = [ username ];
           };
         };
 
-        # for windows discovery
-        services.samba-wsdd = {
-          openFirewall = true;
-          enable = true;
-        };
+        networking.firewall.allowedTCPPorts = lib.mkIf (
+          config.services.samba.enable && config.services.samba.smbd.enable
+        ) [ 445 ];
+
+        services.avahi.extraServiceFiles.smb =
+          lib.mkIf
+            (config.services.avahi.enable && config.services.samba.enable && config.services.samba.smbd.enable)
+            ''
+              <?xml version="1.0" standalone="no"?>
+              <!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+              <service-group>
+                <name replace-wildcards="yes">%h</name>
+                <service>
+                  <type>_smb._tcp</type>
+                  <port>445</port>
+                </service>
+              </service-group>
+            '';
       }
       // lib.optionalAttrs (options ? preservation) {
         preservation.preserveAt."/persist".directories = lib.mkIf (

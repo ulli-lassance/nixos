@@ -7,16 +7,16 @@
       ...
     }:
     let
-      inherit (config.settings.wireguard) externalInterface gatewayInterface;
+      inherit (config.settings.wireguard.gateway) interface uplink;
       validation = import ./_validation.nix { inherit config lib; };
     in
     {
-      options.settings.wireguard = {
-        gatewayInterface = lib.mkOption {
+      options.settings.wireguard.gateway = {
+        interface = lib.mkOption {
           type = lib.types.str;
           description = "Name of the wg-quick interface to use as the VPN gateway.";
         };
-        externalInterface = lib.mkOption {
+        uplink = lib.mkOption {
           type = lib.types.str;
           description = "Outgoing interface for NAT from the VPN gateway.";
         };
@@ -29,12 +29,12 @@
           nat = {
             enable = true;
             enableIPv6 = true;
-            inherit externalInterface;
-            internalInterfaces = [ gatewayInterface ];
+            externalInterface = uplink;
+            internalInterfaces = [ interface ];
           };
 
           firewall = {
-            trustedInterfaces = [ gatewayInterface ];
+            trustedInterfaces = [ interface ];
             allowedUDPPorts = validation.gatewayPorts;
             checkReversePath = lib.mkForce "loose";
           };

@@ -7,17 +7,22 @@ in
     { config, lib, ... }:
     let
       inherit (config.settings.user) home;
+      tunnel = config.settings.wireguard.gateway.interface;
+      tunnelAddress = lib.head config.networking.wg-quick.interfaces.${tunnel}.address;
+      tunnelService = "wg-quick-${tunnel}.service";
     in
     {
       imports = with nixos; [
         ffmpeg
         containers
         samba
+        sftp
         server-vpn
 
         beszel-agent
         ssh
         resolved
+        avahi
       ];
 
       settings.containers = {
@@ -39,13 +44,13 @@ in
 
         technitium.listenAddresses = [
           "192.168.15.3"
-          (lib.head (lib.splitString "/" (lib.head config.networking.wg-quick.interfaces.wg0.address)))
+          (lib.head (lib.splitString "/" tunnelAddress))
         ];
       };
 
       systemd.services.podman-technitium = {
-        wants = [ "wg-quick-wg0.service" ];
-        after = [ "wg-quick-wg0.service" ];
+        wants = [ tunnelService ];
+        after = [ tunnelService ];
       };
     };
 }

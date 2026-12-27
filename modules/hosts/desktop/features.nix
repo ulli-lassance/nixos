@@ -46,6 +46,7 @@
       pipewire
       microphone-filter
       resolved
+      avahi
       desktop-vpn
     ];
   };

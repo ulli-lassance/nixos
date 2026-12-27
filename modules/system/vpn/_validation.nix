@@ -1,7 +1,8 @@
 { config, lib }:
 let
   inherit (config.networking.wg-quick) interfaces;
-  inherit (config.settings.wireguard) clients gatewayInterface externalInterface;
+  inherit (config.settings.wireguard) clients;
+  inherit (config.settings.wireguard.gateway) interface uplink;
 
   check = assertion: message: { inherit assertion message; };
   matches = pattern: value: builtins.match pattern value != null;
@@ -94,8 +95,8 @@ let
     ]
     ++ lib.optional (client.presharedKeySecret != null) (secretCheck client.presharedKeySecret);
 
-  gateway = interfaces.${gatewayInterface} or null;
-  gatewayLabel = "WireGuard gateway '${gatewayInterface}'";
+  gateway = interfaces.${interface} or null;
+  gatewayLabel = "WireGuard gateway '${interface}'";
 in
 {
   clientAssertions = [
@@ -108,8 +109,8 @@ in
       gateway != null
     ) "${gatewayLabel}: declare this interface in networking.wg-quick.interfaces.")
     (check (
-      externalInterface != "" && externalInterface != gatewayInterface
-    ) "${gatewayLabel}: NAT needs a nonempty externalInterface different from gatewayInterface.")
+      uplink != "" && uplink != interface
+    ) "${gatewayLabel}: NAT needs a nonempty uplink different from the tunnel interface.")
   ]
   ++ lib.optionals (gateway != null) (
     [

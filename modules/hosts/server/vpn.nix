@@ -1,6 +1,7 @@
 { config, ... }:
 let
   inherit (config.flake.modules.nixos) sops wireguard-gateway;
+  tunnel = "wg0";
 in
 {
   flake.modules.nixos.server-vpn = { config, secretFiles, ... }: {
@@ -9,9 +10,9 @@ in
       wireguard-gateway
     ];
 
-    settings.wireguard = {
-      gatewayInterface = "wg0";
-      externalInterface = "enp1s0";
+    settings.wireguard.gateway = {
+      interface = tunnel;
+      uplink = "enp1s0";
     };
 
     sops.secrets.wg_server_private_key = {
@@ -19,7 +20,7 @@ in
       sopsFile = secretFiles.wireguard;
     };
 
-    networking.wg-quick.interfaces.wg0 = {
+    networking.wg-quick.interfaces.${tunnel} = {
       address = [ "10.100.0.1/24" ];
       listenPort = 51820;
       privateKeyFile = config.sops.secrets.wg_server_private_key.path;
