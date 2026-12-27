@@ -15,6 +15,7 @@ let
       ];
       inherit (monitor) scale;
       vrr = if monitor.vrr then "always" else "disabled";
+      workspaces = 5;
     }
   ) (lib.filterAttrs (_: monitor: monitor.connector != null) config.settings.monitors);
 in
