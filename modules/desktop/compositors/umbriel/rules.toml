@@ -6,12 +6,15 @@ shadow = true
 [[window_rule]]
 match.app_id = [
     '^dev\.noctalia\.UmbrielSharePicker$',
-    "^(kvantummanager|Kvantum Manager)$",
     "^qalculate-gtk$",
     "^qt6ct$",
     "^nwg-look$",
     "^brave-[a-z]+-Default$",
 ]
+default_floating = true
+
+[[window_rule]]
+match.title = [ "^Kvantum Manager$" ]
 default_floating = true
 
 [[window_rule]]

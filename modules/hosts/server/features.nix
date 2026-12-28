@@ -44,13 +44,15 @@ in
 
         technitium.listenAddresses = [
           "192.168.15.3"
+          # Listen to wireguard tunnel.
           (lib.head (lib.splitString "/" tunnelAddress))
         ];
       };
 
-      systemd.services.podman-technitium = {
+      # Both DNS listeners bind the WireGuard address.
+      systemd.services = lib.genAttrs [ "podman-technitium" "nginx" ] (_: {
         wants = [ tunnelService ];
         after = [ tunnelService ];
-      };
+      });
     };
 }

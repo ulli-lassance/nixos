@@ -2,7 +2,9 @@
   flake.modules.nixos.brave = { lib, pkgs, ... }: {
     programs.brave = {
       enable = true;
-      package = pkgs.brave;
+      package = pkgs.brave.override {
+        commandLineArgs = "--no-first-run";
+      };
 
       extensions = [
         "nngceckbapebfimnlniiiahkandclblb" # Bitwarden

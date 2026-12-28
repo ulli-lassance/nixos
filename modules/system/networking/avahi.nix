@@ -1,9 +1,6 @@
 {
   flake.modules.nixos.avahi =
     { config, lib, ... }:
-    let
-      hasServiceFiles = config.services.avahi.extraServiceFiles != { };
-    in
     {
       services.avahi = {
         enable = true;
@@ -11,10 +8,9 @@
         nssmdns4 = true;
         nssmdns6 = config.networking.enableIPv6;
 
-        # DNS-SD service targets need mDNS address records.
         settings.publish = {
-          disable-publishing = lib.mkDefault (!hasServiceFiles);
-          publish-addresses = lib.mkDefault hasServiceFiles;
+          disable-publishing = lib.mkDefault false;
+          publish-addresses = lib.mkDefault true;
         };
       };
 

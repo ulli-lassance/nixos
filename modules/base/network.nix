@@ -10,22 +10,21 @@
       config = {
         networking = {
           networkmanager.enable = true;
+          resolvconf.enable = false;
 
           nftables.enable = true;
 
           firewall = {
             enable = true;
             allowPing = true;
-            allowedTCPPorts = [ ];
-            allowedUDPPorts = [ ];
             checkReversePath = "loose";
           };
-
-          nameservers = [
-            "1.1.1.1"
-            "1.0.0.1"
-          ];
         };
+
+        # Resolved provides its own stub symlink when enabled.
+        environment.etc."resolv.conf".source = lib.mkIf (
+          !config.services.resolved.enable
+        ) "/run/NetworkManager/resolv.conf";
       }
       // lib.optionalAttrs (options ? preservation) {
         preservation.preserveAt."/persist".directories =

@@ -49,5 +49,11 @@
       avahi
       desktop-vpn
     ];
+
+    # networking.nameservers = [ "192.168.15.3" ];
+    # services.resolved.settings.Resolve.DNSOverTLS = "no";
+
+    networking.nameservers = [ "192.168.15.3#technitium.lan.lassance.net.br" ];
+    services.resolved.settings.Resolve.DNSOverTLS = "opportunistic";
   };
 }
