@@ -15,7 +15,7 @@
           LLMNR = "no";
           MulticastDNS = lib.mkDefault "yes";
           DNSSEC = "no";
-          DNSOverTLS = lib.mkDefault "yes";
+          DNSOverTLS = lib.mkDefault "no";
         };
       };
 

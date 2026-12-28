@@ -25,6 +25,8 @@ in
         avahi
       ];
 
+      services.resolved.settings.Resolve.DNSOverTLS = "yes";
+
       settings.containers = {
         dataDirectory = "${home}/hd1/data";
         renderDevice = "/dev/dri";
