@@ -27,9 +27,8 @@ in
       peers = [
         {
           # iphone
-          publicKey = "TPLeVbp3qn/JVuesGtTAzrciFTsINAv2nT4DqqEexE4=";
+          publicKey = "eIjnblbb/430M+EoMBvQtNIz1OucgNzATqNWXcXN6zA=";
           allowedIPs = [ "10.100.0.2/32" ];
-          persistentKeepalive = 25;
         }
       ];
     };

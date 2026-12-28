@@ -12,7 +12,6 @@
 
       services.gvfs.enable = true;
 
-
       # if using the flake package
       nix.settings = {
         extra-substituters = [ "https://noctalia.cachix.org" ];
