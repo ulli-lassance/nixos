@@ -1,3 +1,7 @@
+{ config, ... }:
+let
+  inherit (config.flake.modules.nixos) noctalia;
+in
 {
   flake.modules.nixos.mango =
     {
@@ -8,7 +12,10 @@
       ...
     }:
     {
-      imports = [ ./_monitors.nix ];
+      imports = [
+        noctalia
+        ./_mango-monitors.nix
+      ];
 
       programs.mango = {
         enable = true;
@@ -39,10 +46,7 @@
         xdgOpenUsePortal = true;
         wlr = {
           enable = true;
-          settings.screencast = {
-            output_name = "DP-1";
-            chooser_type = "none";
-          };
+          settings.screencast.chooser_type = "none";
         };
 
         config.mango = {

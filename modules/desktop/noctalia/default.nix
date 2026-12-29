@@ -22,6 +22,8 @@
         ++ lib.optional config.programs.umbriel.enable "umbriel";
     in
     {
+      key = "desktop/noctalia";
+
       programs.noctalia = {
         enable = true;
         package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;

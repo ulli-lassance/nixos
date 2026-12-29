@@ -1,7 +1,10 @@
 [layout]
 mode = "scrolling"
 gap = 5
-extent_presets = [0.5, 0.667, 1.0]
+extent_presets = [0.333, 0.5, 0.667]
+
+[workspaces]
+skip_empty = true
 
 [layout.master]
 position = "left"

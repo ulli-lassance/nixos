@@ -7,32 +7,38 @@
       ...
     }:
     let
-      inherit (config.settings.containers.ingress) domain tunnelId;
-      # Only these apps are public. The remaining Nginx routes are LAN-only.
-      publicApps = [
-        "immich"
-        "jellyfin"
-        "navidrome"
-        "radicale"
-        "vault"
-      ];
+      inherit (config.settings.containers.ingress) domain publicApps tunnelId;
+      originHost = name: "${name}.lan.${domain}";
       route =
         name:
         lib.nameValuePair "${name}.${domain}" {
           service = "https://127.0.0.1:443";
           originRequest = {
-            originServerName = "${name}.lan.${domain}";
+            originServerName = originHost name;
             noTLSVerify = true;
           };
         };
     in
     {
-      options.settings.containers.ingress.tunnelId = lib.mkOption {
-        type = lib.types.str;
-        description = "Cloudflare tunnel ID for the public app routes.";
+      options.settings.containers.ingress = {
+        tunnelId = lib.mkOption {
+          type = lib.types.str;
+          description = "Cloudflare tunnel ID for the public app routes.";
+        };
+
+        publicApps = lib.mkOption {
+          type = lib.types.listOf (lib.types.strMatching "[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?");
+          default = [ ];
+          description = "Hostname labels to publish through Cloudflare. Each label must have a matching LAN Nginx virtual host.";
+        };
       };
 
       config = {
+        assertions = map (name: {
+          assertion = builtins.hasAttr (originHost name) config.services.nginx.virtualHosts;
+          message = "settings.containers.ingress.publicApps entry '${name}' requires Nginx virtual host '${originHost name}'.";
+        }) publicApps;
+
         users.users.cloudflared = {
           group = "cloudflared";
           isSystemUser = true;

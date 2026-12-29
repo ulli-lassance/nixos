@@ -25,7 +25,7 @@
       userId = toString config.users.users.${username}.uid;
       groupId = toString config.ids.gids.users;
       networkUnit = [ "podman-network-immich-net.service" ];
-      renderOptions = lib.optionals (renderDevice != null) [
+      renderOptions = [
         "--device=${renderDevice}:/dev/dri"
         "--group-add=${toString config.ids.gids.render}"
       ];
@@ -140,9 +140,7 @@
               "io.containers.autoupdate" = "registry";
             };
 
-            image = "ghcr.io/immich-app/immich-machine-learning:${immichVersion}${
-              lib.optionalString (renderDevice != null) "-openvino"
-            }";
+            image = "ghcr.io/immich-app/immich-machine-learning:${immichVersion}-openvino";
 
             volumes = [
               "${cacheDir}/machine-learning:/cache"

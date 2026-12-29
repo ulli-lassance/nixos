@@ -36,6 +36,7 @@ in
           };
           refresh = mkOption {
             type = positiveNumber;
+            default = 60;
             description = "Display mode refresh rate in Hz.";
           };
           x = mkOption {

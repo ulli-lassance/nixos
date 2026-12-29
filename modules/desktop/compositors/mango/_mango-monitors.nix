@@ -19,7 +19,7 @@ let
     );
 in
 {
-  imports = [ ../_monitors.nix ];
+  imports = [ ../_monitor-options.nix ];
 
   hj.xdg.config.files."mango/monitors.conf".text = lib.concatLines (
     map monitorRule (lib.attrValues config.settings.monitors)

@@ -35,6 +35,13 @@ in
         ingress = {
           domain = "lassance.net.br";
           tunnelId = "50c42027-0c5e-4f46-a660-58b37058c543";
+          publicApps = [
+            "immich"
+            "jellyfin"
+            "navidrome"
+            "radicale"
+            "vault"
+          ];
         };
 
         ddnsUpdater.zoneId = "960b2eaed430da59562a035a0048b525";

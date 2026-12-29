@@ -26,9 +26,8 @@ in
       };
 
       renderDevice = lib.mkOption {
-        type = lib.types.nullOr lib.types.path;
-        default = null;
-        description = "Optional DRI directory for Jellyfin and Immich.";
+        type = lib.types.path;
+        description = "Host DRI directory shared by Jellyfin and Immich. Immich uses it for Intel OpenVINO machine learning.";
       };
     };
 

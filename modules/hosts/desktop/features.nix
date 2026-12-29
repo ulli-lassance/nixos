@@ -9,7 +9,6 @@
 
       # desktop
       umbriel
-      noctalia
 
       # programs
       brave
@@ -41,6 +40,7 @@
       podman
       keyring
       ssh
+      resolved
       # virt-manager
       # bluetooth
       pipewire

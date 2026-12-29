@@ -1,6 +1,6 @@
 {
   flake.modules.nixos.containers =
-    { config, lib, ... }:
+    { config, ... }:
     let
       inherit (config.settings.containers) ingress renderDevice;
       port = "8096";
@@ -33,7 +33,7 @@
           ports = [ "127.0.0.1:${port}:${port}" ];
 
           networks = [ "arr-net" ];
-          extraOptions = lib.optionals (renderDevice != null) [
+          extraOptions = [
             "--device=${renderDevice}:/dev/dri"
             "--group-add=${toString config.ids.gids.render}"
           ];

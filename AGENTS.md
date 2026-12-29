@@ -58,15 +58,16 @@ Format only edited Nix files with `nix fmt <files…>` (`nixfmt-tree`). An uncac
 
 ## Desktop and gaming
 
-- Desktop selects Mango and Noctalia; VM selects Plasma without host monitor rules. Keep Mango and Umbriel independent and Umbriel off the VM.
-- Put `settings.monitors` values in the host's `_monitors.nix` (`connector` or both `make` and `model`). Each compositor's `_monitors.nix` renders the shared schema.
+- Desktop selects Umbriel; VM selects Plasma without host monitor rules. Mango and Umbriel are separately selectable and each imports Noctalia.
+- Declare shared `settings.monitors` options in `modules/desktop/compositors/_monitor-options.nix`. Put host values in `_<host>-monitors.nix` and render them in `_<compositor>-monitors.nix`. Use `connector` for layouts shared across compositors; only Mango currently accepts `make` and `model` without a connector.
 - In `modules/desktop/noctalia/default.nix`, derive template IDs from installed packages and enabled compositors. Keep GTK/Qt templates off and the generated TOML source in `restartTriggers`.
 - Steam and Heroic both use the `mangohud-configured` package and `nixos.proton` module; check both when changing wrappers or mounts.
 
 ## Server containers
 
 - Keep each container, its tmpfiles and its Nginx vhost together in `modules/containers/apps/`. Set `settings.containers` values in `modules/hosts/server/features.nix`.
-- Adding an Nginx vhost does not publish it through Cloudflare. Only apps listed in `publicApps` in `modules/containers/ingress/cloudflared.nix` get tunnel routes.
-- Put app state requiring backup under `volumeDirectory`. `modules/containers/runtime/backup.nix` rsyncs that tree to `backup.destination`; it does not back up `cacheDirectory` or `dataDirectory`.
+- Only hostname labels listed in the server's `settings.containers.ingress.publicApps` get Cloudflare tunnel routes. Each label must have a matching LAN Nginx vhost.
+- Set `settings.containers.renderDevice` to the host DRI directory for Jellyfin and Immich. Immich always uses OpenVINO for machine learning.
+- Put app state requiring backup under `volumeDirectory`. `modules/containers/runtime/backup.nix` rsyncs that tree to `backup.destination` at boot and must succeed before containers start. Paths outside that tree, including the server's Immich uploads, are outside this backup.
 
 Update this guide when architectural changes invalidate an instruction. Keep routine feature changes out of it.

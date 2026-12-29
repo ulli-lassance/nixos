@@ -16,7 +16,7 @@
       options.settings.containers.backup = {
         destination = lib.mkOption {
           type = lib.types.path;
-          description = "Host directory where container volumes are backed up.";
+          description = "Host directory where volumeDirectory is mirrored at boot. The backup must succeed before containers can start.";
         };
 
         keepPruned = lib.mkOption {

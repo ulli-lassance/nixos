@@ -1,9 +1,15 @@
+{ config, ... }:
+let
+  inherit (config.flake.modules.nixos) noctalia;
+in
 {
   flake.modules.nixos.umbriel =
     { inputs, pkgs, ... }:
-
     {
-      imports = [ ./_monitors.nix ];
+      imports = [
+        noctalia
+        ./_umbriel-monitors.nix
+      ];
 
       programs.umbriel = {
         enable = true;

@@ -14,7 +14,7 @@ in
       sops-host-credentials
       desktop-features
       ./_hardware.nix
-      ./_monitors.nix
+      ./_desktop-monitors.nix
       ./_disko.nix
       ./_preservation.nix
     ];
