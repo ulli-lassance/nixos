@@ -1,3 +1,7 @@
+{ config, ... }:
+let
+  inherit (config.flake.modules.nixos) assets;
+in
 {
   flake.modules.nixos.noctalia =
     {
@@ -8,11 +12,8 @@
       ...
     }:
     let
-      avatar = builtins.path {
-        path = ./avatar.jpg;
-        name = "noctalia-avatar.jpg";
-      };
-      defaultWallpaper = ./wallpaper-default.jpg.jpg;
+      avatar = config.settings.assets.avatar;
+      defaultWallpaper = config.settings.assets.wallpaper;
       hasPackage =
         name: lib.any (pkg: (pkg.pname or pkg.name or "") == name) config.environment.systemPackages;
       builtinTemplateIds =
@@ -22,6 +23,8 @@
         ++ lib.optional config.programs.umbriel.enable "umbriel";
     in
     {
+      imports = [ assets ];
+
       key = "desktop/noctalia";
 
       programs.noctalia = {
@@ -44,16 +47,6 @@
           restartTriggers = [
             config.hj.xdg.config.files."noctalia/config.toml".source
           ];
-        };
-
-        targets.tray = {
-          description = "System Tray";
-          requires = [ "noctalia.service" ];
-          after = [ "noctalia.service" ];
-          wantedBy = [ "graphical-session.target" ];
-          partOf = [ "graphical-session.target" ];
-          # Noctalia starts after the session target, so that target must not wait for the tray.
-          unitConfig.DefaultDependencies = false;
         };
       };
 

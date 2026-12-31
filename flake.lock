@@ -270,6 +270,7 @@
         "noctalia": "noctalia",
         "preservation": "preservation",
         "sops-nix": "sops-nix",
+        "ulws": "ulws",
         "umbriel": "umbriel"
       }
     },
@@ -329,6 +330,25 @@
         "owner": "nix-systems",
         "repo": "default-linux",
         "type": "github"
+      }
+    },
+    "ulws": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798686060,
+        "narHash": "sha256-au0X8pdgBHUGHx3IqzkLCEK6ydSVll3QrnjOEPRcmeo=",
+        "rev": "57b9ff6f5f750ba14315a0c80e654c10bd6c04a1",
+        "revCount": 93,
+        "type": "git",
+        "url": "file:///home/ulli/Projects/ulws"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/ulli/Projects/ulws"
       }
     },
     "umbriel": {

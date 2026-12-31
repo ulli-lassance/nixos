@@ -44,6 +44,11 @@
       inputs.nixpkgs.follows = "noctalia/nixpkgs";
     };
 
+    ulws = {
+      url = "git+file:///home/ulli/Projects/ulws";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
   };
 

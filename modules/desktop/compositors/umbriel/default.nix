@@ -1,13 +1,14 @@
 { config, ... }:
 let
-  inherit (config.flake.modules.nixos) noctalia;
+  # inherit (config.flake.modules.nixos) noctalia;
+  inherit (config.flake.modules.nixos) ulws;
 in
 {
   flake.modules.nixos.umbriel =
     { inputs, pkgs, ... }:
     {
       imports = [
-        noctalia
+        ulws
         ./_umbriel-monitors.nix
       ];
 
@@ -28,7 +29,7 @@ in
       hj.xdg.config.files = {
         "umbriel/appearance.toml".source = ./appearance.toml;
         "umbriel/autostart.toml".source = ./autostart.toml;
-        "umbriel/binds.toml".source = ./binds.toml;
+        "umbriel/binds.toml".source = ./binds_ulws.toml;
         "umbriel/colors.toml".source = ./colors.toml;
         "umbriel/config.toml".source = ./config.toml;
         "umbriel/env.toml".source = ./env.toml;

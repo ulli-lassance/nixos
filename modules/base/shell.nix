@@ -16,6 +16,7 @@
       terminal-packages
     ];
 
+    environment.localBinInPath = true;
     environment.variables.EDITOR = "micro";
   };
 }
