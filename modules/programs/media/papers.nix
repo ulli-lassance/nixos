@@ -1,6 +1,8 @@
 {
   flake.modules.nixos.papers = { lib, pkgs, ... }: {
-    environment.systemPackages = [ pkgs.papers ];
+    environment.systemPackages = with pkgs; [
+      (papers.override { supportNautilus = false; })
+    ];
 
     hj.xdg.mime-apps.default-applications = lib.genAttrs [
       "application/pdf"

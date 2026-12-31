@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797949780,
-        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+        "lastModified": 1798698284,
+        "narHash": "sha256-QAeC6HlmUwsCD/99BMtaN+iAP7cKx+dgJThEjwyKbn0=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+        "rev": "8eca3aab851775a085ffac33064f23d25af1ae5d",
         "type": "github"
       },
       "original": {
@@ -171,11 +171,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1798631498,
-        "narHash": "sha256-oYfo6MyC6O5wFHgRoc42TnuCENwN61tmx/EYhAMQ5vA=",
+        "lastModified": 1798700833,
+        "narHash": "sha256-G6rjj7lyzdbguQMZkLuouoHCL/25BuFs5YB1gq5d83E=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "c5d2fc36b2ba1a032e5a27530ecae25878ce5f82",
+        "rev": "50e3c7568f7accc97053d535ad8cdd10562de00f",
         "type": "github"
       },
       "original": {
@@ -339,11 +339,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798686060,
-        "narHash": "sha256-au0X8pdgBHUGHx3IqzkLCEK6ydSVll3QrnjOEPRcmeo=",
+        "lastModified": 1798706131,
+        "narHash": "sha256-PIQv7RSCum1Sq+DlpB8bYvPvRcDqVv+ank1xkKG5oLU=",
         "ref": "refs/heads/main",
-        "rev": "57b9ff6f5f750ba14315a0c80e654c10bd6c04a1",
-        "revCount": 93,
+        "rev": "4ed1435e573939c2857453d714f6c30ea4eaeb17",
+        "revCount": 99,
         "type": "git",
         "url": "file:///home/ulli/Projects/ulws"
       },
